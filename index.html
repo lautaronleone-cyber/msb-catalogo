@@ -1,67 +1,313 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Catálogo de MSB Shop. Elegí una sección y consultá por WhatsApp el producto que te guste.">
 <title>MSB Shop · Catálogo</title>
 <link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--card:#111;--card2:#1a1a1a;--line:#2a2a2a;--tx:#fff;--mut:#a8a8a8;--red:#ff1a1a;--wa:#25d366}
+:root{
+  --bg:#070707;
+  --bg2:#101010;
+  --card:#141414;
+  --line:#2a2a2a;
+  --tx:#f6f3ee;
+  --mut:#a39e96;
+  --red:#e10600;
+  --cream:#f3eee6;
+  --wa:#25d366;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:Outfit,system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-text-size-adjust:100%}
-header{padding:18px 16px 10px;text-align:center;border-bottom:2px solid var(--red)}
-header img{height:104px;width:auto;display:block;margin:0 auto}
-header p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
-.bar{position:sticky;top:0;background:rgba(0,0,0,.96);padding:10px 12px 8px;z-index:5;border-bottom:1px solid var(--line)}
-.bar input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #3a3a3a;background:var(--card);color:var(--tx);font-size:1rem;outline:none}
-.bar input:focus{border-color:var(--red)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid #3a3a3a;color:var(--tx);cursor:pointer;font-size:.88rem;user-select:none}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-main{max-width:900px;margin:0 auto;padding:6px 12px 12px}
-h2{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:22px 2px 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
-.ph{flex:none;width:96px;height:96px;border-radius:10px;overflow:hidden;background:#fff}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}
-.ph.none{background:#0b0b0b;border:1px dashed #333;display:flex;align-items:center;justify-content:center}
-.ph.none img{width:78%;height:auto;opacity:.55;object-fit:contain}
-.info{min-width:0;flex:1;display:flex;flex-direction:column}
-.nm{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.mt{color:var(--mut);font-size:.82rem;margin-top:3px;line-height:1.3}
-.ref{color:#ff6b6b;font-style:italic}
-.btn{align-self:flex-start;margin-top:auto;background:var(--wa);color:#04210f;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:10px;font-size:.9rem;display:inline-flex;align-items:center;gap:6px}
-.btn:active{filter:brightness(.9)}
-.info .btn{margin-top:8px}
-.empty{text-align:center;color:var(--mut);padding:30px}
-footer{text-align:center;color:var(--mut);font-size:.8rem;padding:24px;border-top:1px solid var(--line)}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<header><img src="img/logo.png" alt="MSB Shop"><p>Catálogo · Consultá por WhatsApp el producto que te guste</p></header>
-<div class="bar"><input id="q" type="search" placeholder="Buscar producto o marca…"><div class="chips" id="chips"></div></div>
-<main id="list"></main>
-<footer>Consultá precio y disponibilidad por WhatsApp. Productos sujetos a stock.</footer>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--tx);font-weight:400;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+button,input{font:inherit}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:20}
+header{position:sticky;top:0;z-index:8;background:rgba(7,7,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{height:42px;width:auto;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-size:.86rem;padding:8px 10px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a[aria-current="page"]{color:var(--tx);background:#1c1c1c}
+.search{flex:none;width:min(240px,34vw)}
+.search input{width:100%;background:#141414;border:1px solid #333;color:var(--tx);border-radius:999px;padding:10px 14px;outline:none}
+.search input:focus{border-color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+.kicker{margin:0 0 8px;color:var(--red);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:500}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1}
+.lead{color:var(--mut);max-width:38rem;font-size:1.05rem;line-height:1.5;margin:14px 0 0}
+.doors{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.door{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:132px;transition:border-color .2s,transform .2s}
+.door:hover{border-color:#5a5a5a;transform:translateY(-1px)}
+.door .ph{height:108px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.door .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
+.door strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:500;line-height:1}
+.door span{display:block;color:var(--mut);margin-top:6px;font-size:.9rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.chip{border:1px solid #333;background:#141414;color:var(--tx);border-radius:999px;padding:8px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.count{color:var(--mut);font-size:.92rem;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card a.pic{display:flex;align-items:center;justify-content:center;background:var(--cream);aspect-ratio:1;padding:12px}
+.card a.pic img{width:100%;height:100%;object-fit:contain}
+.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.brand{color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.card h3{margin:0;font-size:1rem;font-weight:500;line-height:1.25}
+.card h3 a{text-decoration:none}
+.meta,.ref{color:var(--mut);font-size:.8rem;line-height:1.35}
+.ref{color:#e7c7c4;font-style:italic}
+.badge{align-self:flex-start;border:1px solid var(--red);color:#ffb4b0;font-size:.68rem;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--wa);color:#04210f;text-decoration:none;font-weight:600;border-radius:10px;padding:8px 12px;font-size:.86rem}
+.detail{display:grid;gap:22px}
+.detail .pic{background:var(--cream);border-radius:18px;min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px}
+.detail .pic img{max-height:420px;width:auto;object-fit:contain}
+.detail h1{font-size:clamp(2rem,5vw,3.4rem)}
+.facts{display:grid;gap:8px;margin:16px 0;color:var(--mut)}
+.facts b{color:var(--tx);font-weight:500}
+.back{display:inline-flex;margin-bottom:16px;color:var(--mut);text-decoration:none}
+.empty{color:var(--mut);padding:28px 0}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#102016;color:#d9ffe8;border:1px solid #1f6b3a;text-decoration:none;border-radius:999px;padding:12px 16px;font-weight:500}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:28px 18px 88px;font-size:.86rem}
+footer a{color:var(--tx)}
+@media(min-width:760px){
+  .doors{grid-template-columns:1fr 1fr}
+  .door{grid-template-columns:150px 1fr;min-height:168px}
+  .door .ph{height:144px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .detail{grid-template-columns:1fr 1fr;align-items:center}
+}
+@media(min-width:1040px){
+  .doors{grid-template-columns:repeat(6,1fr)}
+  .door{grid-column:span 2;grid-template-columns:1fr;align-items:stretch}
+  .door:nth-child(4){grid-column:2 / span 2}
+  .door:nth-child(5){grid-column:4 / span 2}
+  .door .ph{height:180px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:759px){
+  .bar{flex-wrap:wrap}
+  .search{width:100%;order:3}
+  nav{width:100%;order:4}
+  .logo img{height:36px}
+  .bar{padding:8px 14px;gap:8px}
+  .search input{padding:8px 12px}
+  nav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
+  nav a{padding:6px 8px}
+  main{padding-top:18px}
+  .wa{display:none}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+  <div class="bar">
+    <a class="logo" href="#/" aria-label="MSB Shop, inicio"><img src="img/logo.png" alt="MSB Shop"></a>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <form class="search" role="search" action="#/buscar">
+      <input id="q" type="search" placeholder="Buscar producto o marca" autocomplete="off" aria-label="Buscar producto o marca">
+    </form>
+  </div>
+</header>
+<main id="contenido"></main>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<footer>Consultá precio y disponibilidad por WhatsApp. Productos sujetos a stock. <a id="wa-foot" target="_blank" rel="noopener">Escribinos</a></footer>
 <script>
-const SHOW_REF=true; // false => oculta la línea "DUPE DE / INSPIRADO EN" (y la excluye de la búsqueda)
 const D=[{"id": "PER-001", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Afnan", "prod": "9PM", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Ultra Male", "dur": "+8 hs", "img": 1}, {"id": "PER-002", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Afnan", "prod": "9PM Elixir", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Le Male Elixir", "dur": "+8 hs", "img": 1}, {"id": "PER-003", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Afnan", "prod": "9PM Rebel", "pres": "100 ml", "ref": "INSPIRADO EN Creed Aventus + Baccarat Rouge 540", "dur": "6–8 hs", "img": 1}, {"id": "PER-004", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Afnan", "prod": "9PM Night Out Extrait de Parfum", "pres": "100 ml", "ref": "INSPIRADO EN Boss The Scent Elixir + Azzaro Wanted Elixir", "dur": "+8 hs", "img": 1}, {"id": "PER-005", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Afnan", "prod": "Supremacy Collector's Edition", "pres": "100 ml", "ref": "DUPE DE Creed Absolu Aventus", "dur": "+8 hs", "img": 1}, {"id": "PER-006", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Armaf", "prod": "Club de Nuit Intense Man EDT", "pres": "105 ml", "ref": "DUPE DE Creed Aventus", "dur": "6–8 hs", "img": 1}, {"id": "PER-007", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Armaf", "prod": "Club de Nuit Intense Man Extrait", "pres": "70 ml", "ref": "DUPE DE Creed Aventus", "dur": "+8 hs", "img": 1}, {"id": "PER-009", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Armaf", "prod": "Mandarin Sky", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Scandal Pour Homme", "dur": "6–8 hs", "img": 1}, {"id": "PER-011", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Armaf", "prod": "Odyssey Homme", "pres": "200 ml", "ref": "DUPE DE Tom Ford Noir Extreme", "dur": "+8 hs", "img": 1}, {"id": "PER-012", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Asad (Negro)", "pres": "No indicada", "ref": "DUPE DE Dior Sauvage Elixir", "dur": "+8 hs", "img": 1}, {"id": "PER-013", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Asad Bourbon", "pres": "No indicada", "ref": "DUPE DE Azzaro The Most Wanted", "dur": "+8 hs", "img": 1}, {"id": "PER-014", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Asad Elixir", "pres": "No indicada", "ref": "DUPE DE Dior Sauvage Elixir", "dur": "+8 hs", "img": 1}, {"id": "PER-016", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Fakhar Black", "pres": "100 ml", "ref": "DUPE DE YSL Y EDP", "dur": "6–8 hs", "img": 1}, {"id": "PER-017", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Oud for Glory", "pres": "100 ml", "ref": "DUPE DE Initio Oud for Greatness", "dur": "+10 hs", "img": 1}, {"id": "PER-019", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Khamrah (Clásico)", "pres": "No indicada", "ref": "DUPE DE Kilian Angels' Share", "dur": "+10 hs", "img": 1}, {"id": "PER-020", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Khamrah Qahwa", "pres": "100 ml", "ref": "INSPIRADO EN Kilian Angels' Share, con un toque de café", "dur": "+10 hs", "img": 1}, {"id": "PER-021", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "Khamrah Dukhan", "pres": "100 ml", "ref": "INSPIRADO EN Kilian Angels' Share, perfil ahumado y especiado", "dur": "+10 hs", "img": 1}, {"id": "PER-022", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Lattafa", "prod": "His Confession", "pres": "100 ml", "ref": "DUPE DE Givenchy Gentleman Eau de Parfum", "dur": "+8 hs", "img": 1}, {"id": "PER-023", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Bharara", "prod": "bharara King", "pres": "100 ml", "ref": "DUPE DE Xerjoff Erba Pura", "dur": "+8 hs", "img": 1}, {"id": "PER-024", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Al Haramain", "prod": "Oud Nomad", "pres": "No indicada", "ref": "DUPE DE Louis Vuitton Ombre Nomade", "dur": "+10 hs", "img": 1}, {"id": "PER-025", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "French Avenue", "prod": "Liquid Brun", "pres": "100 ml", "ref": "DUPE DE Parfums de Marly Althaïr", "dur": "+8 hs", "img": 1}, {"id": "PER-026", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Al Wataniah", "prod": "Attar Al Wesal", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Ultra Male", "dur": "+7 hs", "img": 1}, {"id": "PER-027", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Al Wataniah", "prod": "Al Layl EDP", "pres": "100 ml", "ref": "DUPE DE YSL Black Opium", "dur": "+8 hs", "img": 1}, {"id": "PER-028", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Rasasi", "prod": "Hawas for Him", "pres": "No indicada", "ref": "INSPIRADO EN Rabanne Invictus", "dur": "", "img": 1}, {"id": "PER-030", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Glacier Gold EDP", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Le Male Elixir", "dur": "+8 hs", "img": 1}, {"id": "PER-031", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Glacier Bold EDP", "pres": "100 ml", "ref": "DUPE DE Jean Paul Gaultier Le Beau Le Parfum", "dur": "+8 hs", "img": 1}, {"id": "PER-032", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Glacier Pour Homme EDP", "pres": "30 ml", "ref": "DUPE DE Dior Sauvage", "dur": "+6 hs", "img": 1}, {"id": "PER-033", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Jean Lowe Azur EDP", "pres": "100 ml", "ref": "DUPE DE Louis Vuitton Afternoon Swim", "dur": "+6 hs", "img": 1}, {"id": "PER-034", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Eternal Touch EDP", "pres": "80 ml", "ref": "DUPE DE Tom Ford Tobacco Vanille", "dur": "+8 hs", "img": 1}, {"id": "PER-035", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Eternal Touch EDP", "pres": "30 ml", "ref": "DUPE DE Tom Ford Tobacco Vanille", "dur": "+8 hs", "img": 1}, {"id": "PER-036", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Sceptre Malachite", "pres": "100 ml", "ref": "DUPE DE Stéphane Humbert Lucas God of Fire", "dur": "+8 hs", "img": 1}, {"id": "PER-037", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Your Touch Amber", "pres": "100 ml", "ref": "DUPE DE Emporio Armani Stronger With You Amber", "dur": "+8 hs", "img": 1}, {"id": "PER-038", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Your Touch Leather", "pres": "100 ml", "ref": "DUPE DE Emporio Armani Stronger With You Leather", "dur": "+8 hs", "img": 1}, {"id": "PER-039", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Opulence Leather EDP", "pres": "30 ml", "ref": "DUPE DE Tom Ford Ombré Leather", "dur": "+7 hs", "img": 1}, {"id": "PER-040", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Maison Alhambra", "prod": "Pacific Blue", "pres": "80 ml", "ref": "DUPE DE Tom Ford Neroli Portofino", "dur": "+6 hs", "img": 1}, {"id": "PER-088", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Rasasi", "prod": "Hawas Fire EDP", "pres": "100 ml", "ref": "INSPIRADO EN Gissah Imperial Valley", "dur": "+8 hs", "img": 1}, {"id": "PER-042", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Al Haramain", "prod": "Amber Oud Aqua Dubai", "pres": "100 ml", "ref": "DUPE DE Louis Vuitton Imagination", "dur": "+10 hs", "img": 1}, {"id": "PER-043", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Al Haramain", "prod": "Amber Oud Gold Edition", "pres": "120 ml", "ref": "DUPE DE Xerjoff Erba Pura", "dur": "+10 hs", "img": 1}, {"id": "PER-044", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Al Haramain", "prod": "Amber Oud Gold Edition", "pres": "60 ml", "ref": "DUPE DE Xerjoff Erba Pura", "dur": "+8 hs", "img": 1}, {"id": "PER-045", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Armaf", "prod": "Club de Nuit Milestone", "pres": "105 ml", "ref": "DUPE DE Creed Millésime Impérial", "dur": "6–8 hs", "img": 1}, {"id": "PER-046", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Lattafa", "prod": "Niche Emarati Khanjar EDP", "pres": "85 ml", "ref": "DUPE DE Dior Sauvage Elixir", "dur": "+10 hs", "img": 1}, {"id": "PER-047", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Lattafa", "prod": "Honor & Glory", "pres": "100 ml", "ref": "INSPIRADO EN un perfil gourmand de piña, vainilla y especias", "dur": "+8 hs", "img": 1}, {"id": "PER-048", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "", "prod": "Confidential Private Gold", "pres": "100 ml", "ref": "DUPE DE Tiziana Terenzi Kirke", "dur": "+8 hs", "img": 1}, {"id": "PER-049", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Lattafa", "prod": "Nebras Elixir", "pres": "100 ml", "ref": "DUPE DE Billie Eilish Eilish", "dur": "+8 hs", "img": 1}, {"id": "PER-050", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Lattafa", "prod": "Victoria EDP", "pres": "100 ml", "ref": "DUPE DE Dolce & Gabbana Devotion", "dur": "+8 hs", "img": 1}, {"id": "PER-051", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Lattafa", "prod": "Atlas", "pres": "55 ml", "ref": "DUPE DE Orto Parisi Megamare", "dur": "+8 hs", "img": 1}, {"id": "PER-052", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Rayhaan", "prod": "Valhalla", "pres": "100 ml", "ref": "DUPE DE By Kilian Angels' Share Paradis", "dur": "+9 hs", "img": 1}, {"id": "PER-053", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Rayhaan", "prod": "Tropical Vibe", "pres": "100 ml", "ref": "DUPE DE Lorenzo Pazzaglia Summer Hammer", "dur": "+8 hs", "img": 1}, {"id": "PER-054", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Maison Alhambra", "prod": "Vogue Night EDP", "pres": "100 ml", "ref": "INSPIRADO EN Nina Ricci Chant d'Extase", "dur": "+8 hs", "img": 1}, {"id": "PER-055", "cat": "Perfumes árabes", "sec": "Unisex", "marca": "Al Haramain", "prod": "Olaf EDP", "pres": "100 ml", "ref": "INSPIRADO EN Parfums de Marly Layton", "dur": "+8 hs", "img": 1}, {"id": "PER-056", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Mayar Cherry Intense", "pres": "100 ml", "ref": "DUPE DE Carolina Herrera Very Good Girl", "dur": "+8 hs", "img": 1}, {"id": "PER-057", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Maison Alhambra", "prod": "Jean Lowe Noir", "pres": "30 ml", "ref": "DUPE DE Louis Vuitton Ombre Nomade", "dur": "+8 hs", "img": 1}, {"id": "PER-059", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Armaf", "prod": "Club de Nuit Untold", "pres": "105 ml", "ref": "DUPE DE Maison Francis Kurkdjian Baccarat Rouge 540", "dur": "+8 hs", "img": 1}, {"id": "PER-060", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Armaf", "prod": "Club de Nuit Maleka", "pres": "105 ml", "ref": "DUPE DE Carolina Herrera Very Good Girl", "dur": "6–8 hs", "img": 1}, {"id": "PER-061", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Armaf", "prod": "Odyssey Candee", "pres": "100 ml", "ref": "DUPE DE Juliette Has A Gun Miami Shake", "dur": "6–8 hs", "img": 1}, {"id": "PER-062", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Rosa", "pres": "100 ml", "ref": "INSPIRADO EN Parfums de Marly Delina", "dur": "6–8 hs", "img": 1}, {"id": "PER-063", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Rosa", "pres": "50 ml", "ref": "INSPIRADO EN Parfums de Marly Delina", "dur": "6–8 hs", "img": 1}, {"id": "PER-064", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Candy", "pres": "100 ml", "ref": "INSPIRADO EN Dior Poison Girl", "dur": "6–8 hs", "img": 1}, {"id": "PER-065", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Tous", "pres": "100 ml", "ref": "DUPE DE Paco Rabanne Fame", "dur": "6–8 hs", "img": 1}, {"id": "PER-066", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Sakeena EDP", "pres": "100 ml", "ref": "DUPE DE Marc Jacobs Daisy Love", "dur": "+8 hs", "img": 1}, {"id": "PER-067", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Moi EDP", "pres": "100 ml", "ref": "INSPIRADO EN Carolina Herrera Good Girl", "dur": "+8 hs", "img": 1}, {"id": "PER-069", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Angham", "pres": "100 ml", "ref": "DUPE DE Burberry Goddess", "dur": "6–8 hs", "img": 1}, {"id": "PER-070", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Angham Second Song", "pres": "100 ml", "ref": "DUPE DE Dolce & Gabbana Devotion", "dur": "+8 hs", "img": 1}, {"id": "PER-071", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Bade'e Al Oud Noble Blush", "pres": "100 ml", "ref": "INSPIRADO EN Parfums de Marly Delina Exclusif", "dur": "+8 hs", "img": 1}, {"id": "PER-072", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Her Confession", "pres": "100 ml", "ref": "DUPE DE Givenchy Gentleman Eau de Parfum", "dur": "6–8 hs", "img": 1}, {"id": "PER-073", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Maison Alhambra", "prod": "Sugar Me Candy Floss EDP", "pres": "100 ml", "ref": "DUPE DE Ariana Grande Sweet Like Candy", "dur": "+6 hs", "img": 1}, {"id": "PER-075", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Maison Alhambra", "prod": "Love Spark EDP", "pres": "80 ml", "ref": "DUPE DE Baccarat Rouge 540", "dur": "+8 hs", "img": 1}, {"id": "PER-078", "cat": "Perfumes árabes", "sec": "Body splash", "marca": "Maison Alhambra", "prod": "Bad Pour Femme", "pres": "250 ml", "ref": "INSPIRADO EN Carolina Herrera Good Girl", "dur": "", "img": 1}, {"id": "PER-079", "cat": "Perfumes árabes", "sec": "Body splash", "marca": "Maison Alhambra", "prod": "Opera Rouge", "pres": "250 ml", "ref": "", "dur": "", "img": 1}, {"id": "PER-080", "cat": "Perfumes árabes", "sec": "Body splash", "marca": "Maison Alhambra", "prod": "La Vivacité", "pres": "250 ml", "ref": "INSPIRADO EN Lancôme La Vie Est Belle", "dur": "", "img": 1}, {"id": "PER-081", "cat": "Perfumes árabes", "sec": "Body splash Victoria's Secret", "marca": "Victoria's Secret", "prod": "Forbidden Cherry", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "PER-082", "cat": "Perfumes árabes", "sec": "Body splash Victoria's Secret", "marca": "Victoria's Secret", "prod": "Pure Seduction", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "PER-083", "cat": "Perfumes árabes", "sec": "Body splash Victoria's Secret", "marca": "Victoria's Secret", "prod": "Coconut Passion", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "PER-084", "cat": "Perfumes árabes", "sec": "Body splash Victoria's Secret", "marca": "Victoria's Secret", "prod": "Bare Vanilla Starlit", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "PER-085", "cat": "Perfumes árabes", "sec": "Body splash Victoria's Secret", "marca": "Victoria's Secret", "prod": "Cherry Milkshake", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "DIS-001", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Armani", "prod": "Acqua di Giò Profondo EDP", "pres": "100 ml", "ref": "", "dur": "+9 hs", "img": 1}, {"id": "DIS-002", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Armani", "prod": "Emporio Stronger With You Intensely EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-003", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Armani", "prod": "Emporio Stronger With You Parfum", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-004", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Armani", "prod": "Emporio Stronger With You Absolutely EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-005", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Azzaro", "prod": "Forever Wanted Absolu EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-006", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Azzaro", "prod": "The forever Wanted absolut", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-007", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Azzaro", "prod": "Wanted EDP", "pres": "50 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-008", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Burberry", "prod": "Hero EDT", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-009", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Carolina Herrera", "prod": "Bad Boy Cobalt Elixir EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-010", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Dior", "prod": "Sauvage EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-011", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Dior", "prod": "Sauvage Elixir", "pres": "60 ml", "ref": "", "dur": "+12 hs", "img": 1}, {"id": "DIS-012", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Givenchy", "prod": "Gentleman EDP", "pres": "100 ml", "ref": "", "dur": "+9 hs", "img": 1}, {"id": "DIS-013", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Givenchy", "prod": "Gentleman Society EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-014", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Jean Paul Gaultier", "prod": "Scandal EDT", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-015", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Jean Paul Gaultier", "prod": "Scandal Le Parfum EDP Intense", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-016", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Kenzo", "prod": "L'Eau Pour Homme EDT", "pres": "100 ml", "ref": "", "dur": "+7 hs", "img": 1}, {"id": "DIS-017", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Paco Rabanne", "prod": "1 Million Elixir Parfum Intense", "pres": "100 ml", "ref": "", "dur": "+12 hs", "img": 1}, {"id": "DIS-018", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Paco Rabanne", "prod": "1 Million Elixir Parfum Intense", "pres": "200 ml", "ref": "", "dur": "+12 hs", "img": 1}, {"id": "DIS-019", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Paco Rabanne", "prod": "Million Gold Elixir Parfum", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-020", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Paco Rabanne", "prod": "Million Gold Elixir Parfum", "pres": "200 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-022", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Parfums de Marly", "prod": "Herod EDP", "pres": "125 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-023", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Thierry Mugler", "prod": "A*Men EDT", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-024", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Tom Ford", "prod": "Neroli Portofino EDP", "pres": "100 ml", "ref": "", "dur": "+7 hs", "img": 1}, {"id": "DIS-025", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Valentino", "prod": "Uomo Born In Roma Intense EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-026", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Yves Saint Laurent", "prod": "MYSLF EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-027", "cat": "Perfumes de diseñador", "sec": "Masculinos", "marca": "Yves Saint Laurent", "prod": "MYSLF Le Parfum", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-028", "cat": "Perfumes de diseñador", "sec": "Unisex", "marca": "Calvin Klein", "prod": "CK One EDT", "pres": "100 ml", "ref": "", "dur": "+6 hs", "img": 1}, {"id": "DIS-029", "cat": "Perfumes de diseñador", "sec": "Unisex", "marca": "Calvin Klein", "prod": "CK One EDT", "pres": "200 ml", "ref": "", "dur": "+6 hs", "img": 1}, {"id": "DIS-030", "cat": "Perfumes de diseñador", "sec": "Unisex", "marca": "Parfums de Marly", "prod": "Layton EDP", "pres": "125 ml", "ref": "", "dur": "+12 hs", "img": 1}, {"id": "DIS-031", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Armani", "prod": "Emporio Because It's You EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-032", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Armani", "prod": "Power Of You EDP", "pres": "90 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-033", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Burberry", "prod": "Goddess EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-034", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Burberry", "prod": "My Burberry Blush EDP", "pres": "90 ml", "ref": "", "dur": "+7 hs", "img": 1}, {"id": "DIS-035", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Burberry", "prod": "Her Blossom EDT", "pres": "100 ml", "ref": "", "dur": "+6 hs", "img": 1}, {"id": "DIS-036", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Cacharel", "prod": "Amor Amor EDT", "pres": "100 ml", "ref": "", "dur": "+6 hs", "img": 1}, {"id": "DIS-037", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Calvin Klein", "prod": "Eternity Moment EDP", "pres": "100 ml", "ref": "", "dur": "+7 hs", "img": 1}, {"id": "DIS-038", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Carolina Herrera", "prod": "212 VIP EDP", "pres": "80 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-039", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Carolina Herrera", "prod": "212 Sexy EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-040", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Carolina Herrera", "prod": "Very Good Girl Elixir EDP", "pres": "80 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-041", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Carolina Herrera", "prod": "Good Girl EDP", "pres": "80 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-042", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Chanel", "prod": "Coco Mademoiselle Intense EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-043", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Chanel", "prod": "Chance EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-044", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Givenchy", "prod": "Irresistible Nude Velvet EDP", "pres": "80 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-045", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Dior", "prod": "Miss Dior Blooming Bouquet EDT", "pres": "100 ml", "ref": "", "dur": "+6 hs", "img": 1}, {"id": "DIS-046", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Givenchy", "prod": "Ange ou Démon Le Secret EDP", "pres": "100 ml", "ref": "", "dur": "+7 hs", "img": 1}, {"id": "DIS-047", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Jean Paul Gaultier", "prod": "Scandal EDP", "pres": "90 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-048", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Jean Paul Gaultier", "prod": "La Belle EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-050", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Kenzo", "prod": "Amour EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-051", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Lancôme", "prod": "La Vie Est Belle L'Eau de Parfum", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-053", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel Elixir EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-054", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel Stellar EDP", "pres": "100 ml", "ref": "", "dur": "+10 hs", "img": 1}, {"id": "DIS-055", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel Fantasm EDP Sensuelle", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-056", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel EDT", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-057", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel Nova Fruitee EDP", "pres": "100 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "DIS-058", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Thierry Mugler", "prod": "Angel Nova Fruitee EDP", "pres": "50 ml", "ref": "", "dur": "+8 hs", "img": 1}, {"id": "BEL-001", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Collagen Jelly Cream", "pres": "50 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-002", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Collagen Night Wrapping Mask", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "BEL-003", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Ultra Light PDRN Pink Peptide (sérum)", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "BEL-004", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "PDRN Pink Collagen Gel Mask", "pres": "Unidad (también caja x4)", "ref": "", "dur": "", "img": 1}, {"id": "BEL-005", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "PDRN Pink Collagen Capsule Cream", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "BEL-006", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Hyaluronic Moisturizing Capsule Cream", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "BEL-007", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Zero Pore Pad 2.0", "pres": "No indicada", "ref": "", "dur": "", "img": 1}, {"id": "BEL-008", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Exosome Shot Pore Ampoule 7500", "pres": "30 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-009", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "One Day Exosome Shot 2000", "pres": "30 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-018", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "TXA Niacinamide Capsule Cream", "pres": "55 g", "ref": "", "dur": "", "img": 1}, {"id": "BEL-019", "cat": "Belleza", "sec": "Skincare", "marca": "Medicube", "prod": "Collagen Jelly Cream", "pres": "110 ml", "ref": "", "dur": "", "img": 0}, {"id": "BEL-010", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Power Collagen Hair Mask (sachets)", "pres": "Sachet 10 ml (caja x24)", "ref": "", "dur": "", "img": 1}, {"id": "BEL-011", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Power Repair Conditioner Deep Hydration", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-012", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Power Purple Hair Mask (matizadora)", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-013", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Power Repair Collagen", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-014", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Essence Moisture Shampoo", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-015", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Maca Power Volume Shampoo", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-016", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Aceite Reparador Maca Power", "pres": "50 ml", "ref": "", "dur": "", "img": 1}, {"id": "BEL-017", "cat": "Belleza", "sec": "Hair care", "marca": "Karseell", "prod": "Kit Karseell Mini Travel", "pres": "Mascarilla 100 ml + champú 70 ml + acondicionador 70 ml", "ref": "", "dur": "", "img": 1}, {"id": "LIB-001", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "Padre Rico, Padre Pobre", "pres": "Autor: Robert Kiyosaki", "ref": "", "dur": "", "img": 1}, {"id": "LIB-002", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "La Psicología del Dinero", "pres": "Autor: Morgan Housel", "ref": "", "dur": "", "img": 1}, {"id": "LIB-003", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "El Hombre Más Rico de Babilonia", "pres": "Autor: George S. Clason", "ref": "", "dur": "", "img": 1}, {"id": "LIB-004", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "Conecta con el Dinero", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-005", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "Hábitos para Ser Millonario", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-006", "cat": "Libros", "sec": "Finanzas y dinero", "marca": "", "prod": "Los Secretos de la Mente Millonaria", "pres": "Autor: T. Harv Eker", "ref": "", "dur": "", "img": 1}, {"id": "LIB-007", "cat": "Libros", "sec": "Mentalidad y crecimiento personal", "marca": "", "prod": "Piense y Hágase Rico", "pres": "Autor: Napoleon Hill", "ref": "", "dur": "", "img": 1}, {"id": "LIB-008", "cat": "Libros", "sec": "Mentalidad y crecimiento personal", "marca": "", "prod": "Si lo Crees, lo Creas", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-009", "cat": "Libros", "sec": "Mentalidad y crecimiento personal", "marca": "", "prod": "La Actitud Mental Positiva", "pres": "Autor: Napoleon Hill & W. Clement Stone", "ref": "", "dur": "", "img": 1}, {"id": "LIB-010", "cat": "Libros", "sec": "Mentalidad y crecimiento personal", "marca": "", "prod": "El Monje que Vendió su Ferrari", "pres": "Autor: Robin Sharma", "ref": "", "dur": "", "img": 1}, {"id": "LIB-011", "cat": "Libros", "sec": "Mentalidad y crecimiento personal", "marca": "", "prod": "El Método Briones", "pres": "Autor: Marcelo Briones", "ref": "", "dur": "", "img": 1}, {"id": "LIB-014", "cat": "Libros", "sec": "Hábitos y productividad", "marca": "", "prod": "Hábitos Atómicos", "pres": "Autor: James Clear", "ref": "", "dur": "", "img": 1}, {"id": "LIB-015", "cat": "Libros", "sec": "Hábitos y productividad", "marca": "", "prod": "Hábitos Atómicos en Acción", "pres": "Autor: James Clear", "ref": "", "dur": "", "img": 1}, {"id": "LIB-016", "cat": "Libros", "sec": "Hábitos y productividad", "marca": "", "prod": "Tráguese Ese Sapo", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-017", "cat": "Libros", "sec": "Hábitos y productividad", "marca": "", "prod": "Habla Menos, Actúa Más", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-018", "cat": "Libros", "sec": "Hábitos y productividad", "marca": "", "prod": "Metas", "pres": "Autor: Brian Tracy", "ref": "", "dur": "", "img": 1}, {"id": "LIB-019", "cat": "Libros", "sec": "Ventas y comunicación", "marca": "", "prod": "Cómo Ganar Amigos e Influir sobre las Personas", "pres": "Autor: Dale Carnegie", "ref": "", "dur": "", "img": 1}, {"id": "LIB-022", "cat": "Libros", "sec": "Ventas y comunicación", "marca": "", "prod": "La Biblia del E-Commerce", "pres": "Autor: José Luis Torres Revert", "ref": "", "dur": "", "img": 1}, {"id": "LIB-024", "cat": "Libros", "sec": "Bienestar y reflexión", "marca": "", "prod": "El Poder del Ahora", "pres": "Autor: Eckhart Tolle", "ref": "", "dur": "", "img": 1}, {"id": "LIB-025", "cat": "Libros", "sec": "Bienestar y reflexión", "marca": "", "prod": "El Hombre en Busca de Sentido", "pres": "Autor: Viktor Frankl", "ref": "", "dur": "", "img": 1}, {"id": "LIB-026", "cat": "Libros", "sec": "Bienestar y reflexión", "marca": "", "prod": "Los Cuatro Acuerdos", "pres": "Autor: Don Miguel Ruiz", "ref": "", "dur": "", "img": 1}, {"id": "LIB-027", "cat": "Libros", "sec": "Bienestar y reflexión", "marca": "", "prod": "La Felicidad", "pres": "Autor: Gabriel Rolón", "ref": "", "dur": "", "img": 1}, {"id": "TEC-001", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Xiaomi", "prod": "Power Bank Xiaomi 20.000 mAh 33W", "pres": "20.000 mAh · 33W", "ref": "", "dur": "", "img": 1}, {"id": "TEC-002", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Xiaomi", "prod": "Power Bank Xiaomi 20.000 mAh 22.5W", "pres": "20.000 mAh · 22.5W", "ref": "", "dur": "", "img": 1}, {"id": "TEC-004", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Xiaomi", "prod": "Power Bank Xiaomi 10.000 mAh 22.5W", "pres": "10.000 mAh · 22.5W", "ref": "", "dur": "", "img": 1}, {"id": "TEC-005", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Apple", "prod": "Cable Apple USB-C a USB-C", "pres": "RÉPLICA", "ref": "", "dur": "", "img": 1}, {"id": "TEC-006", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Apple", "prod": "Cable Apple USB-C a Lightning", "pres": "RÉPLICA", "ref": "", "dur": "", "img": 1}, {"id": "TEC-007", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Apple", "prod": "Cable Apple USB-C a USB-C 1 metro", "pres": "ORIGINAL · 1 m", "ref": "", "dur": "", "img": 1}, {"id": "TEC-008", "cat": "Tecnología y lifestyle", "sec": "Energía y carga", "marca": "Apple", "prod": "Cable Apple USB-C a Lightning 1 metro", "pres": "ORIGINAL · 1 m", "ref": "", "dur": "", "img": 1}, {"id": "TEC-009", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Redmi (Xiaomi)", "prod": "Redmi Buds 6 Play", "pres": "Colores: negro, blanco, celeste, rosa", "ref": "", "dur": "", "img": 1}, {"id": "TEC-010", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Redmi (Xiaomi)", "prod": "Redmi Buds 8 Active", "pres": "Colores: negro, blanco", "ref": "", "dur": "", "img": 1}, {"id": "TEC-011", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Redmi (Xiaomi)", "prod": "Redmi Buds 8 Lite", "pres": "Colores: negro, blanco", "ref": "", "dur": "", "img": 1}, {"id": "TEC-012", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Apple", "prod": "AirPods", "pres": "RÉPLICA", "ref": "", "dur": "", "img": 1}, {"id": "TEC-013", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Apple", "prod": "AirPods Pro 2ª Generación", "pres": "RÉPLICA", "ref": "", "dur": "", "img": 1}, {"id": "TEC-014", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Xiaomi", "prod": "Xiaomi Sound Pocket 5W", "pres": "5W", "ref": "", "dur": "", "img": 1}, {"id": "TEC-015", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "Xiaomi", "prod": "Xiaomi Sound Outdoor 30W", "pres": "30W", "ref": "", "dur": "", "img": 1}, {"id": "TEC-016", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "JBL", "prod": "JBL 4 Pro (parlante)", "pres": "RÉPLICA", "ref": "", "dur": "", "img": 1}, {"id": "TEC-017", "cat": "Tecnología y lifestyle", "sec": "Gaming", "marca": "Sony PlayStation", "prod": "Joystick PS5 DualSense", "pres": "Colores: negro, blanco, camuflado gris, rojo", "ref": "", "dur": "", "img": 1}, {"id": "TEC-018", "cat": "Tecnología y lifestyle", "sec": "Gaming", "marca": "Redragon", "prod": "Redragon H888 Luce (headset inalámbrico)", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-020", "cat": "Tecnología y lifestyle", "sec": "Smartwatches", "marca": "Redmi (Xiaomi)", "prod": "Redmi Watch 5 Active", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-021", "cat": "Tecnología y lifestyle", "sec": "Smartwatches", "marca": "Redmi (Xiaomi)", "prod": "Redmi Watch 6 Active", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-023", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "", "prod": "Balanza Digital de Cocina", "pres": "Hasta 10 kg", "ref": "", "dur": "", "img": 1}, {"id": "TEC-024", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "", "prod": "Balanza de Precisión", "pres": "0,01 g", "ref": "", "dur": "", "img": 1}, {"id": "TEC-025", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Xiaomi", "prod": "Xiaomi Compact Hair Dryer H101", "pres": "1600W · Colores: rosa, blanco", "ref": "", "dur": "", "img": 1}, {"id": "TEC-026", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "", "prod": "Nebulizador Portátil Mesh", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-027", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Xiaomi", "prod": "Xiaomi Portable Electric Air Pump 2 (inflador)", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-048", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Hengda", "prod": "Mini masajeador muscular YQ10493 (tipo pistola)", "pres": "25W · 6 niveles", "ref": "", "dur": "", "img": 1}, {"id": "TEC-049", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "", "prod": "Mini masajeador eléctrico EMS", "pres": "8 modos · 19 niveles", "ref": "", "dur": "", "img": 1}, {"id": "TEC-056", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Daling", "prod": "Afeitadora 3 en 1 Daling", "pres": "Color negro", "ref": "", "dur": "", "img": 0}, {"id": "TEC-028", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Vaso Quencher", "pres": "1,2 L", "ref": "", "dur": "", "img": 1}, {"id": "TEC-030", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Vaso Cafetero", "pres": "500 ml", "ref": "", "dur": "", "img": 1}, {"id": "TEC-031", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Vaso Copa Mundial", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-032", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Termo Uruguayo acero bicapa", "pres": "1 L", "ref": "", "dur": "", "img": 1}, {"id": "TEC-033", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Autocebante / Mate Listo", "pres": "750 ml", "ref": "", "dur": "", "img": 1}, {"id": "TEC-034", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Autocebante / Mate Listo", "pres": "1 L", "ref": "", "dur": "", "img": 1}, {"id": "TEC-035", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "Stanley", "prod": "Termo Stanley", "pres": "1,4 L · Colores: negro, rosa, azul marino, verde", "ref": "", "dur": "", "img": 1}, {"id": "TEC-029", "cat": "Tecnología y lifestyle", "sec": "Vasos, termos y mates", "marca": "", "prod": "Vaso Quencher Media Manija", "pres": "1,2 L", "ref": "", "dur": "", "img": 1}, {"id": "TEC-036", "cat": "Tecnología y lifestyle", "sec": "Moda y outdoor", "marca": "Tommy Hilfiger", "prod": "Gorra Tommy Hilfiger", "pres": "ORIGINAL", "ref": "", "dur": "", "img": 1}, {"id": "TEC-038", "cat": "Tecnología y lifestyle", "sec": "Moda y outdoor", "marca": "", "prod": "Máscara de Airsoft", "pres": "", "ref": "", "dur": "", "img": 1}, {"id": "TEC-039", "cat": "Tecnología y lifestyle", "sec": "Juegos y regalos", "marca": "", "prod": "Maletín de Póker", "pres": "300 piezas", "ref": "", "dur": "", "img": 1}, {"id": "TEC-041", "cat": "Tecnología y lifestyle", "sec": "Juegos y regalos", "marca": "Disney Princess", "prod": "Muñeca Disney Princess", "pres": "Moana", "ref": "", "dur": "", "img": 1}];const NUM="5491140856738";
-const cats=["Todos",...new Set(D.map(x=>x.cat))];let cur="Todos";
-const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q');
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function link(x){const n=[x.marca,x.prod,x.pres].filter(Boolean).join(' ');return "https://wa.me/"+NUM+"?text="+encodeURIComponent("Hola Nico! Me interesa: "+n+". ¿Tenés disponible?")}
-function thumb(x){const alt=esc([x.marca,x.prod].filter(Boolean).join(' '));
- return x.img?`<div class="ph"><img src="img/products/${x.id}.jpg" alt="${alt}" loading="lazy" decoding="async" width="96" height="96"></div>`
-  :`<div class="ph none"><img src="img/logo.png" alt="" loading="lazy" decoding="async"></div>`}
-function render(){
- chips.innerHTML=cats.map(c=>`<div class="chip ${c===cur?'on':''}" data-c="${esc(c)}">${esc(c)}</div>`).join('');
- const t=q.value.toLowerCase().trim();
- const f=D.filter(x=>(cur==="Todos"||x.cat===cur)&&(!t||(x.marca+' '+x.prod+' '+x.pres+' '+(SHOW_REF?x.ref:'')+' '+x.sec).toLowerCase().includes(t)));
- if(!f.length){list.innerHTML='<div class="empty">No encontramos nada. Escribinos igual y te ayudamos.</div>';return}
- let h='',last='',open=false;
- f.forEach(x=>{const g=x.cat+(x.sec?' · '+x.sec:'');if(g!==last){if(open)h+='</div>';h+=`<h2>${esc(g)}</h2><div class="grid">`;open=true;last=g}
-  const meta=[x.pres,x.dur?('Duración '+x.dur):''].filter(Boolean).join(' · ');
-  const ref=(SHOW_REF&&x.ref)?`<div class="mt ref">${esc(x.ref)}</div>`:'';
-  h+=`<div class="card">${thumb(x)}<div class="info"><div class="nm">${esc([x.marca,x.prod].filter(Boolean).join(' '))}</div>${ref}<div class="mt">${esc(meta)}</div><a class="btn" target="_blank" rel="noopener" href="${link(x)}">Consultar</a></div></div>`});
- if(open)h+='</div>';
- list.innerHTML=h}
-chips.onclick=e=>{const c=e.target.dataset.c;if(c){cur=c;render()}};q.oninput=render;render();
-</script></body></html>
+const SECTIONS=[
+  {cat:"Perfumes árabes", slug:"perfumes-arabes"},
+  {cat:"Perfumes de diseñador", slug:"perfumes-disenador"},
+  {cat:"Belleza", slug:"belleza"},
+  {cat:"Libros", slug:"libros"},
+  {cat:"Tecnología y lifestyle", slug:"tecnologia"}
+];
+const visible=D.filter(x=>x.img);
+const main=document.getElementById("contenido");
+const nav=document.getElementById("nav");
+const q=document.getElementById("q");
+const wa=document.getElementById("wa");
+let lastSection="#/";
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function nameOf(x){return [x.marca,x.prod].filter(Boolean).join(" ")}
+function publicRef(ref){
+  const t=String(ref||"").trim();
+  if(!t) return "";
+  return t.replace(/^dupe de\s+/i,"Inspirado en ").replace(/^inspirado en\s+/i,"Inspirado en ");
+}
+function isReplica(x){return /r[eé]plica/i.test(x.pres||"")}
+function shownPres(x){
+  const p=String(x.pres||"").trim();
+  if(!p || /^no indicad/i.test(p) || isReplica(x)) return "";
+  return p;
+}
+function nProd(n){return n===1?"1 producto":n+" productos"}
+function waLink(x){
+  const n=[x.marca,x.prod,x.pres].filter(Boolean).join(" ");
+  return "https://wa.me/"+NUM+"?text="+encodeURIComponent("Hola Nico! Me interesa: "+n+". ¿Tenés disponible?");
+}
+function sectionBySlug(slug){return SECTIONS.find(s=>s.slug===slug)}
+function sectionByCat(cat){return SECTIONS.find(s=>s.cat===cat)}
+function itemsOf(cat){return visible.filter(x=>x.cat===cat)}
+function coverOf(cat){return itemsOf(cat)[0]}
+function hay(x){
+  return [x.marca,x.prod,x.pres,x.sec,x.cat,x.dur,publicRef(x.ref)].join(" ").toLowerCase();
+}
+
+nav.innerHTML=SECTIONS.map(s=>`<a href="#/${s.slug}">${esc(s.cat)}</a>`).join("");
+const waHref="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hola Nico! Quiero consultar por un producto de MSB.");
+wa.href=waHref;
+document.getElementById("wa-foot").href=waHref;
+
+function setNav(slug){
+  nav.querySelectorAll("a").forEach(a=>{
+    const on=slug && a.getAttribute("href")==="#/"+slug;
+    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  const active=nav.querySelector('[aria-current="page"]');
+  if(active) active.scrollIntoView({inline:"center",block:"nearest"});
+}
+
+function card(x){
+  const ref=publicRef(x.ref);
+  const meta=[shownPres(x), x.dur?("Duración "+x.dur):""].filter(Boolean).join(" · ");
+  return `<article class="card">
+    <a class="pic" href="#/p/${esc(x.id)}"><img src="img/products/${esc(x.id)}.jpg" alt="${esc(nameOf(x))}" loading="lazy" decoding="async"></a>
+    <div class="body">
+      ${x.marca?`<div class="brand">${esc(x.marca)}</div>`:""}
+      <h3><a href="#/p/${esc(x.id)}">${esc(x.prod)}</a></h3>
+      ${isReplica(x)?`<div class="badge">RÉPLICA</div>`:""}
+      ${ref?`<div class="ref">${esc(ref)}</div>`:""}
+      ${meta?`<div class="meta">${esc(meta)}</div>`:""}
+      <a class="btn" target="_blank" rel="noopener" href="${waLink(x)}">Consultar</a>
+    </div>
+  </article>`;
+}
+
+function renderHome(){
+  setNav("");
+  document.title="MSB Shop · Catálogo";
+  main.innerHTML=`<p class="kicker">MSB Shop</p>
+    <h1>Elegí por dónde entrar.</h1>
+    <p class="lead">Perfumes, belleza, libros y tecnología. Cada sección tiene su propio camino.</p>
+    <div class="doors">${SECTIONS.map(s=>{
+      const items=itemsOf(s.cat);
+      const cover=coverOf(s.cat);
+      const img=cover?`<img src="img/products/${esc(cover.id)}.jpg" alt="">`:"";
+      return `<a class="door" href="#/${s.slug}"><div class="ph">${img}</div><div><strong>${esc(s.cat)}</strong><span>${nProd(items.length)}</span></div></a>`;
+    }).join("")}</div>`;
+}
+
+function renderSection(slug, sub){
+  const section=sectionBySlug(slug);
+  if(!section){location.hash="#/";return}
+  setNav(slug);
+  lastSection=location.hash||("#/"+slug);
+  const all=itemsOf(section.cat);
+  const subs=[...new Set(all.map(x=>x.sec).filter(Boolean))];
+  const cur=sub && subs.includes(sub)?sub:"";
+  const list=cur?all.filter(x=>x.sec===cur):all;
+  document.title=section.cat+" · MSB Shop";
+  main.innerHTML=`<a class="back" href="#/">Todas las secciones</a>
+    <p class="kicker">Sección</p>
+    <h1>${esc(section.cat)}</h1>
+    <div class="toolbar" id="subs">
+      <button class="chip" type="button" data-sub="" aria-pressed="${cur? "false":"true"}">Todo</button>
+      ${subs.map(s=>`<button class="chip" type="button" data-sub="${esc(s)}" aria-pressed="${s===cur?"true":"false"}">${esc(s)}</button>`).join("")}
+    </div>
+    <p class="count">${nProd(list.length)}</p>
+    <div class="grid">${list.map(card).join("")}</div>`;
+  document.getElementById("subs").onclick=e=>{
+    const b=e.target.closest("button");
+    if(!b) return;
+    const next=b.dataset.sub;
+    location.hash=next?`#/${slug}/${encodeURIComponent(next)}`:`#/${slug}`;
+  };
+}
+
+function renderSearch(term){
+  setNav("");
+  const t=term.trim().toLowerCase();
+  const list=t?visible.filter(x=>hay(x).includes(t)):[];
+  document.title=(t?("Buscar "+term):"Buscar")+" · MSB Shop";
+  main.innerHTML=`<a class="back" href="#/">Todas las secciones</a>
+    <p class="kicker">Búsqueda</p>
+    <h1>${t?esc(term):"Buscar"}</h1>
+    <p class="count">${t?nProd(list.length):"Escribí un producto, una marca o un aroma."}</p>
+    ${t && !list.length?`<p class="empty">No encontramos nada. Escribinos igual y te ayudamos.</p>`:`<div class="grid">${list.map(card).join("")}</div>`}`;
+}
+
+function renderProduct(id){
+  const x=visible.find(p=>p.id===id);
+  if(!x){location.hash="#/";return}
+  const section=sectionByCat(x.cat);
+  setNav(section?section.slug:"");
+  const ref=publicRef(x.ref);
+  document.title=nameOf(x)+" · MSB Shop";
+  const back=section && lastSection.startsWith("#/"+section.slug)?lastSection:"#/"+(section?section.slug:"");
+  main.innerHTML=`<a class="back" href="${back}">${esc(x.cat)}</a>
+    <article class="detail">
+      <div class="pic"><img src="img/products/${esc(x.id)}.jpg" alt="${esc(nameOf(x))}"></div>
+      <div>
+        ${x.marca?`<p class="kicker">${esc(x.marca)}</p>`:`<p class="kicker">${esc(x.cat)}</p>`}
+        <h1>${esc(x.prod)}</h1>
+        ${isReplica(x)?`<p><span class="badge">RÉPLICA</span></p>`:""}
+        <div class="facts">
+          ${x.sec?`<div>Sección: <b>${esc(x.sec)}</b></div>`:""}
+          ${shownPres(x)?`<div>Presentación: <b>${esc(shownPres(x))}</b></div>`:""}
+          ${x.dur?`<div>Duración: <b>${esc(x.dur)}</b></div>`:""}
+          ${ref?`<div class="ref">${esc(ref)}</div>`:""}
+        </div>
+        <a class="btn" target="_blank" rel="noopener" href="${waLink(x)}">Consultar por WhatsApp</a>
+      </div>
+    </article>`;
+}
+
+function route(){
+  const raw=(location.hash||"#/").replace(/^#\/?/,"");
+  const parts=raw.split("/").filter(Boolean).map(decodeURIComponent);
+  if(!parts.length){q.value="";renderHome();return}
+  if(parts[0]==="buscar"){
+    const term=parts.slice(1).join("/");
+    if(document.activeElement!==q) q.value=term;
+    renderSearch(term);
+    return;
+  }
+  if(parts[0]==="p" && parts[1]){q.value="";renderProduct(parts[1]);return}
+  if(sectionBySlug(parts[0])){q.value="";renderSection(parts[0], parts[1]||"");return}
+  renderHome();
+}
+
+let timer=0;
+q.addEventListener("input",()=>{
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    const term=q.value.trim();
+    location.hash=term?("#/buscar/"+encodeURIComponent(term)):"#/";
+  },180);
+});
+q.form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const term=q.value.trim();
+  location.hash=term?("#/buscar/"+encodeURIComponent(term)):"#/";
+});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

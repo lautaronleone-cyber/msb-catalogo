@@ -44,7 +44,22 @@ def from_index():
     return json.loads(match.group(1))
 
 
+def keep_sale_fields(items):
+    if not os.path.exists("index.html"):
+        return items
+    previous = {row["id"]: row for row in from_index()}
+    for item in items:
+        old = previous.get(item["id"], {})
+        if "precio" in old:
+            item["precio"] = old["precio"]
+        if "stock" in old:
+            item["stock"] = old["stock"]
+    return items
+
+
 items = from_csv() if os.path.exists(CSV_PATH) else from_index()
+if os.path.exists(CSV_PATH):
+    items = keep_sale_fields(items)
 data = json.dumps(items, ensure_ascii=False)
 tpl = open("template.html", encoding="utf-8").read().replace("__DATA__", data)
 open("index.html", "w", encoding="utf-8").write(tpl)

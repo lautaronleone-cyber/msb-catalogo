@@ -2,114 +2,130 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070707">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <meta name="description" content="Catálogo de MSB Shop. Elegí una sección y consultá por WhatsApp el producto que te guste.">
 <title>MSB Shop · Catálogo</title>
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070707;
-  --bg2:#101010;
-  --card:#141414;
-  --line:#2a2a2a;
-  --tx:#f6f3ee;
-  --mut:#a39e96;
+  --bg:#050505;
+  --card:#101010;
+  --line:rgba(212,175,106,.22);
+  --tx:#f7f1e6;
+  --mut:#b7ad9e;
+  --gold:#d4af6a;
+  --gold2:#f0d7a2;
   --red:#e10600;
-  --cream:#f3eee6;
+  --cream:#f4efe6;
   --wa:#25d366;
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:Outfit,system-ui,sans-serif;
+  --pad:clamp(16px,3vw,28px);
+  --header:72px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--tx);font-weight:400;-webkit-text-size-adjust:100%}
-img{max-width:100%}
+img{max-width:100%;display:block}
 button,input{font:inherit}
 a{color:inherit}
+button{cursor:pointer}
 .skip{position:absolute;left:-999px;top:0}
-.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:20}
-header{position:sticky;top:0;z-index:8;background:rgba(7,7,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:12px 18px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.logo img{height:42px;width:auto;display:block}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:30}
+header{position:sticky;top:0;z-index:12;background:rgba(5,5,5,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:10px var(--pad);min-height:var(--header)}
+.logo img{height:40px;width:auto}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;color:var(--mut);font-size:.86rem;padding:8px 10px;border-radius:999px;white-space:nowrap}
-nav a:hover,nav a[aria-current="page"]{color:var(--tx);background:#1c1c1c}
-.search{flex:none;width:min(240px,34vw)}
-.search input{width:100%;background:#141414;border:1px solid #333;color:var(--tx);border-radius:999px;padding:10px 14px;outline:none}
-.search input:focus{border-color:var(--red)}
-main{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
-.kicker{margin:0 0 8px;color:var(--red);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:500}
-h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95}
-h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1}
-.lead{color:var(--mut);max-width:38rem;font-size:1.05rem;line-height:1.5;margin:14px 0 0}
-.doors{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
-.door{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:132px;transition:border-color .2s,transform .2s}
-.door:hover{border-color:#5a5a5a;transform:translateY(-1px)}
-.door .ph{height:108px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.door .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
-.door strong{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:500;line-height:1}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-size:.84rem;letter-spacing:.02em;padding:8px 10px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a[aria-current="page"]{color:var(--gold2);background:rgba(212,175,106,.08)}
+.search{width:min(230px,28vw)}
+.search input{width:100%;background:#121212;border:1px solid #2c2c2c;color:var(--tx);border-radius:999px;padding:10px 14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+main{max-width:1240px;margin:0 auto;padding:28px var(--pad) 96px}
+.kicker{margin:0 0 10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:.92;letter-spacing:-.03em}
+.lead{color:var(--mut);max-width:36rem;font-size:1.05rem;line-height:1.55;margin:16px 0 0}
+.home-hero{padding:18px 0 8px}
+.doors{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+.door{position:relative;display:flex;flex-direction:column;min-height:280px;text-decoration:none;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 20%,#1a1612, #0b0b0b 62%);transition:transform .25s ease,border-color .25s ease}
+.door:hover{transform:translateY(-3px);border-color:rgba(212,175,106,.55)}
+.door .ph{flex:1;display:flex;align-items:center;justify-content:center;margin:14px 14px 0;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff,#f3eee6 72%);padding:12px;min-height:180px}
+.door .ph img{width:100%;height:160px;object-fit:contain}
+.door .cap{padding:8px 18px 18px}
+.door strong{display:block;font-family:var(--serif);font-size:1.85rem;font-weight:500;line-height:1}
 .door span{display:block;color:var(--mut);margin-top:6px;font-size:.9rem}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
-.chip{border:1px solid #333;background:#141414;color:var(--tx);border-radius:999px;padding:8px 13px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.count{color:var(--mut);font-size:.92rem;margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.card a.pic{display:flex;align-items:center;justify-content:center;background:var(--cream);aspect-ratio:1;padding:12px}
+.door em{display:inline-block;margin-top:12px;font-style:normal;color:var(--gold2);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.section-head{padding-top:6px}
+.toolbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px 0 6px;padding-bottom:4px}
+.toolbar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #333;background:#121212;color:var(--tx);border-radius:999px;padding:9px 14px;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a140c;font-weight:600}
+.count{color:var(--mut);font-size:.92rem;margin:10px 0 16px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:linear-gradient(180deg,#141414,#0d0d0d);border:1px solid #242424;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card a.pic{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fff,#f3eee6 70%);aspect-ratio:1;padding:18px}
 .card a.pic img{width:100%;height:100%;object-fit:contain}
-.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.brand{color:var(--mut);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.card h3{margin:0;font-size:1rem;font-weight:500;line-height:1.25}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.brand{color:var(--gold);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.card h3{font-size:1.35rem;line-height:1.05}
 .card h3 a{text-decoration:none}
-.meta,.ref{color:var(--mut);font-size:.8rem;line-height:1.35}
-.ref{color:#e7c7c4;font-style:italic}
-.badge{align-self:flex-start;border:1px solid var(--red);color:#ffb4b0;font-size:.68rem;letter-spacing:.08em;padding:2px 6px;border-radius:999px}
-.btn{margin-top:auto;align-self:flex-start;background:var(--wa);color:#04210f;text-decoration:none;font-weight:600;border-radius:10px;padding:8px 12px;font-size:.86rem}
+.meta,.ref{color:var(--mut);font-size:.84rem;line-height:1.4}
+.ref{color:#e4c9a0;font-style:italic;font-family:var(--serif);font-size:1rem}
+.badge{align-self:flex-start;border:1px solid var(--red);color:#ffb4b0;font-size:.68rem;letter-spacing:.08em;padding:3px 7px;border-radius:999px}
+.btn{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1a140c;text-decoration:none;font-weight:600;border-radius:999px;padding:11px 16px;min-height:44px}
 .detail{display:grid;gap:22px}
-.detail .pic{background:var(--cream);border-radius:18px;min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px}
-.detail .pic img{max-height:420px;width:auto;object-fit:contain}
-.detail h1{font-size:clamp(2rem,5vw,3.4rem)}
-.facts{display:grid;gap:8px;margin:16px 0;color:var(--mut)}
+.detail .pic{background:radial-gradient(circle at 50% 40%,#fff,#f3eee6 72%);border-radius:24px;min-height:280px;display:flex;align-items:center;justify-content:center;padding:28px}
+.detail .pic img{max-height:460px;width:auto;max-width:100%;object-fit:contain}
+.detail h1{font-size:clamp(2.3rem,6vw,4.2rem)}
+.facts{display:grid;gap:8px;margin:18px 0;color:var(--mut)}
 .facts b{color:var(--tx);font-weight:500}
-.back{display:inline-flex;margin-bottom:16px;color:var(--mut);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;color:var(--mut);text-decoration:none}
+.related{margin-top:42px}
+.related h2{font-size:2rem;margin-bottom:16px}
 .empty{color:var(--mut);padding:28px 0}
-.wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#102016;color:#d9ffe8;border:1px solid #1f6b3a;text-decoration:none;border-radius:999px;padding:12px 16px;font-weight:500}
-footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:28px 18px 88px;font-size:.86rem}
-footer a{color:var(--tx)}
-@media(min-width:760px){
-  .doors{grid-template-columns:1fr 1fr}
-  .door{grid-template-columns:150px 1fr;min-height:168px}
-  .door .ph{height:144px}
-  .grid{grid-template-columns:repeat(3,1fr);gap:14px}
-  .detail{grid-template-columns:1fr 1fr;align-items:center}
+.wa{position:fixed;right:18px;bottom:18px;z-index:13;background:#102016;color:#d9ffe8;border:1px solid #1f6b3a;text-decoration:none;border-radius:999px;padding:12px 16px;font-weight:500}
+.dock{display:none}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:28px var(--pad) 96px;font-size:.86rem}
+footer a{color:var(--gold2)}
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .card h3{font-size:1.2rem}
 }
-@media(min-width:1040px){
-  .doors{grid-template-columns:repeat(6,1fr)}
-  .door{grid-column:span 2;grid-template-columns:1fr;align-items:stretch}
-  .door:nth-child(4){grid-column:2 / span 2}
-  .door:nth-child(5){grid-column:4 / span 2}
-  .door .ph{height:180px}
+@media(min-width:860px){
+  .doors{grid-template-columns:repeat(2,1fr)}
+  .door{min-height:320px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .detail{grid-template-columns:1.05fr .95fr;align-items:center;gap:36px}
+}
+@media(min-width:1120px){
+  .doors{grid-template-columns:repeat(5,1fr)}
+  .door{min-height:360px}
+  .door strong{font-size:1.55rem}
   .grid{grid-template-columns:repeat(4,1fr)}
 }
-@media(max-width:759px){
-  .bar{flex-wrap:wrap}
-  .search{width:100%;order:3}
-  nav{width:100%;order:4}
-  .logo img{height:36px}
-  .bar{padding:8px 14px;gap:8px}
-  .search input{padding:8px 12px}
-  nav{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
-  nav a{padding:6px 8px}
-  main{padding-top:18px}
+@media(max-width:859px){
+  :root{--header:64px}
+  .bar{grid-template-columns:auto 1fr;gap:10px;padding:8px 14px}
+  .search{grid-column:1 / -1;width:100%}
+  nav{display:none}
+  .logo img{height:34px}
+  main{padding-top:18px;padding-bottom:108px}
   .wa{display:none}
-  footer{padding-bottom:28px}
+  .dock{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:14;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(5,5,5,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+  .dock a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--mut);font-size:.68rem;line-height:1.1;padding:8px 2px;min-height:44px;border-radius:12px;border:1px solid transparent}
+  .dock a[aria-current="page"]{color:#1a140c;background:var(--gold);border-color:var(--gold);font-weight:600}
+  footer{padding-bottom:108px}
+  .detail .btn{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .door{transition:none}
 }
 </style>
 </head>
@@ -125,20 +141,22 @@ footer a{color:var(--tx)}
   </div>
 </header>
 <main id="contenido"></main>
+<nav class="dock" id="dock" aria-label="Secciones en el celular"></nav>
 <a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
 <footer>Consultá precio y disponibilidad por WhatsApp. Productos sujetos a stock. <a id="wa-foot" target="_blank" rel="noopener">Escribinos</a></footer>
 <script>
 const D=__DATA__;const NUM="5491140856738";
 const SECTIONS=[
-  {cat:"Perfumes árabes", slug:"perfumes-arabes"},
-  {cat:"Perfumes de diseñador", slug:"perfumes-disenador"},
-  {cat:"Belleza", slug:"belleza"},
-  {cat:"Libros", slug:"libros"},
-  {cat:"Tecnología y lifestyle", slug:"tecnologia"}
+  {cat:"Perfumes árabes", slug:"perfumes-arabes", short:"Árabes"},
+  {cat:"Perfumes de diseñador", slug:"perfumes-disenador", short:"Diseño"},
+  {cat:"Belleza", slug:"belleza", short:"Belleza"},
+  {cat:"Libros", slug:"libros", short:"Libros"},
+  {cat:"Tecnología y lifestyle", slug:"tecnologia", short:"Tecno"}
 ];
 const visible=D.filter(x=>x.img);
 const main=document.getElementById("contenido");
 const nav=document.getElementById("nav");
+const dock=document.getElementById("dock");
 const q=document.getElementById("q");
 const wa=document.getElementById("wa");
 let lastSection="#/";
@@ -170,16 +188,21 @@ function hay(x){
 }
 
 nav.innerHTML=SECTIONS.map(s=>`<a href="#/${s.slug}">${esc(s.cat)}</a>`).join("");
+dock.innerHTML=`<a href="#/" data-home="1">Inicio</a>`+SECTIONS.map(s=>`<a href="#/${s.slug}">${esc(s.short)}</a>`).join("");
 const waHref="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hola Nico! Quiero consultar por un producto de MSB.");
 wa.href=waHref;
 document.getElementById("wa-foot").href=waHref;
 
 function setNav(slug){
-  nav.querySelectorAll("a").forEach(a=>{
-    const on=slug && a.getAttribute("href")==="#/"+slug;
-    if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
-  });
-  const active=nav.querySelector('[aria-current="page"]');
+  const mark=(root, home)=>{
+    root.querySelectorAll("a").forEach(a=>{
+      const on=a.dataset.home==="1" ? !slug : Boolean(slug) && a.getAttribute("href")==="#/"+slug;
+      if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+  };
+  mark(nav,false);
+  mark(dock,true);
+  const active=dock.querySelector('[aria-current="page"]');
   if(active) active.scrollIntoView({inline:"center",block:"nearest"});
 }
 
@@ -202,15 +225,17 @@ function card(x){
 function renderHome(){
   setNav("");
   document.title="MSB Shop · Catálogo";
-  main.innerHTML=`<p class="kicker">MSB Shop</p>
+  main.innerHTML=`<section class="home-hero">
+    <p class="kicker">MSB Shop</p>
     <h1>Elegí por dónde entrar.</h1>
-    <p class="lead">Perfumes, belleza, libros y tecnología. Cada sección tiene su propio camino.</p>
-    <div class="doors">${SECTIONS.map(s=>{
-      const items=itemsOf(s.cat);
-      const cover=coverOf(s.cat);
-      const img=cover?`<img src="img/products/${esc(cover.id)}.jpg" alt="">`:"";
-      return `<a class="door" href="#/${s.slug}"><div class="ph">${img}</div><div><strong>${esc(s.cat)}</strong><span>${nProd(items.length)}</span></div></a>`;
-    }).join("")}</div>`;
+    <p class="lead">Cinco secciones, cada una con su propio camino. Mirá lo que hay y consultá por WhatsApp.</p>
+  </section>
+  <div class="doors">${SECTIONS.map(s=>{
+    const items=itemsOf(s.cat);
+    const cover=coverOf(s.cat);
+    const img=cover?`<img src="img/products/${esc(cover.id)}.jpg" alt="">`:"";
+    return `<a class="door" href="#/${s.slug}"><div class="ph">${img}</div><div class="cap"><strong>${esc(s.cat)}</strong><span>${nProd(items.length)}</span><em>Entrar</em></div></a>`;
+  }).join("")}</div>`;
 }
 
 function renderSection(slug, sub){
@@ -224,10 +249,12 @@ function renderSection(slug, sub){
   const list=cur?all.filter(x=>x.sec===cur):all;
   document.title=section.cat+" · MSB Shop";
   main.innerHTML=`<a class="back" href="#/">Todas las secciones</a>
-    <p class="kicker">Sección</p>
-    <h1>${esc(section.cat)}</h1>
+    <div class="section-head">
+      <p class="kicker">Sección</p>
+      <h1>${esc(section.cat)}</h1>
+    </div>
     <div class="toolbar" id="subs">
-      <button class="chip" type="button" data-sub="" aria-pressed="${cur? "false":"true"}">Todo</button>
+      <button class="chip" type="button" data-sub="" aria-pressed="${cur?"false":"true"}">Todo</button>
       ${subs.map(s=>`<button class="chip" type="button" data-sub="${esc(s)}" aria-pressed="${s===cur?"true":"false"}">${esc(s)}</button>`).join("")}
     </div>
     <p class="count">${nProd(list.length)}</p>
@@ -249,7 +276,7 @@ function renderSearch(term){
     <p class="kicker">Búsqueda</p>
     <h1>${t?esc(term):"Buscar"}</h1>
     <p class="count">${t?nProd(list.length):"Escribí un producto, una marca o un aroma."}</p>
-    ${t && !list.length?`<p class="empty">No encontramos nada. Escribinos igual y te ayudamos.</p>`:`<div class="grid">${list.map(card).join("")}</div>`}`;
+    ${t && !list.length?`<p class="empty">No encontramos nada. <a href="${waHref}" target="_blank" rel="noopener">Escribinos</a> y te ayudamos.</p>`:`<div class="grid">${list.map(card).join("")}</div>`}`;
 }
 
 function renderProduct(id){
@@ -258,9 +285,10 @@ function renderProduct(id){
   const section=sectionByCat(x.cat);
   setNav(section?section.slug:"");
   const ref=publicRef(x.ref);
+  const related=visible.filter(p=>p.id!==x.id && p.cat===x.cat && (!x.sec || p.sec===x.sec)).slice(0,4);
   document.title=nameOf(x)+" · MSB Shop";
   const back=section && lastSection.startsWith("#/"+section.slug)?lastSection:"#/"+(section?section.slug:"");
-  main.innerHTML=`<a class="back" href="${back}">${esc(x.cat)}</a>
+  main.innerHTML=`<a class="back" href="${back}">Volver a ${esc(x.cat)}</a>
     <article class="detail">
       <div class="pic"><img src="img/products/${esc(x.id)}.jpg" alt="${esc(nameOf(x))}"></div>
       <div>
@@ -275,12 +303,14 @@ function renderProduct(id){
         </div>
         <a class="btn" target="_blank" rel="noopener" href="${waLink(x)}">Consultar por WhatsApp</a>
       </div>
-    </article>`;
+    </article>
+    ${related.length?`<section class="related"><h2>En esta sección</h2><div class="grid">${related.map(card).join("")}</div></section>`:""}`;
 }
 
 function route(){
   const raw=(location.hash||"#/").replace(/^#\/?/,"");
   const parts=raw.split("/").filter(Boolean).map(decodeURIComponent);
+  window.scrollTo(0,0);
   if(!parts.length){q.value="";renderHome();return}
   if(parts[0]==="buscar"){
     const term=parts.slice(1).join("/");

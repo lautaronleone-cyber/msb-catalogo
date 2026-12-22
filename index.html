@@ -106,7 +106,9 @@ nav a:hover,nav a[aria-current="page"]{color:#fff}
 .view .catalog{padding:0}
 .detail{display:grid;gap:22px}
 .detail .pic{min-height:320px;border-radius:24px;display:flex;align-items:center;justify-content:center;padding:8px;background:radial-gradient(circle at 50% 40%,rgba(255,26,26,.12),transparent 55%)}
-.detail .pic canvas,.detail .pic img{width:100%;height:min(62vh,460px);display:block;object-fit:contain;filter:drop-shadow(0 22px 28px rgba(0,0,0,.5))}
+.detail .pic canvas,.detail .pic img{width:100%;height:min(62vh,460px);display:block;object-fit:contain}
+.detail .pic img{filter:drop-shadow(0 22px 28px rgba(0,0,0,.5))}
+.detail .pic canvas{filter:none}
 .facts{display:grid;gap:8px;margin:16px 0;color:var(--mut)}
 .facts b{color:var(--tx);font-weight:500}
 .back{display:inline-flex;margin-bottom:14px;color:var(--mut);text-decoration:none}
@@ -438,6 +440,183 @@ function loadImage(src){
     img.src=src;
   });
 }
+function peelFringe(data,w,h){
+  const opaque=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&data[(y*w+x)*4+3]>20;
+  for(let pass=0;pass<4;pass++){
+    const kill=[];
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      if(data[i+3]<=20) continue;
+      if(opaque(x+1,y)&&opaque(x-1,y)&&opaque(x,y+1)&&opaque(x,y-1)) continue;
+      const mn=Math.min(data[i],data[i+1],data[i+2]);
+      const ch=Math.max(data[i],data[i+1],data[i+2])-mn;
+      if(mn<242||ch>16) continue;
+      let darker=false;
+      for(let rad=1;rad<=4&&!darker;rad++){
+        const dirs=[[rad,0],[-rad,0],[0,rad],[0,-rad]];
+        for(let d=0;d<dirs.length;d++){
+          const xx=x+dirs[d][0], yy=y+dirs[d][1];
+          if(!opaque(xx,yy)) continue;
+          const j=(yy*w+xx)*4;
+          if(mn-Math.min(data[j],data[j+1],data[j+2])>=70) darker=true;
+        }
+      }
+      if(darker) kill.push(i);
+    }
+    if(!kill.length) break;
+    for(let n=0;n<kill.length;n++) data[kill[n]+3]=0;
+  }
+}
+function dropLoose(data,w,h){
+  const N=w*h, seen=new Uint8Array(N), comps=[];
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    const start=y*w+x;
+    if(seen[start]||data[start*4+3]<=20) continue;
+    const stack=[start]; seen[start]=1;
+    const cells=[];
+    let pale=0, minx=x, maxx=x, miny=y, maxy=y;
+    while(stack.length){
+      const k=stack.pop(); cells.push(k);
+      const cx=k%w, cy=(k/w)|0;
+      if(cx<minx) minx=cx; if(cx>maxx) maxx=cx; if(cy<miny) miny=cy; if(cy>maxy) maxy=cy;
+      const i=k*4, mn=Math.min(data[i],data[i+1],data[i+2]);
+      if(mn>=235 && Math.max(data[i],data[i+1],data[i+2])-mn<=20) pale++;
+      const next=[k+1,k-1,k+w,k-w];
+      const nx=[cx+1,cx-1,cx,cx], ny=[cy,cy,cy+1,cy-1];
+      for(let d=0;d<4;d++){
+        if(nx[d]<0||ny[d]<0||nx[d]>=w||ny[d]>=h) continue;
+        const kk=next[d];
+        if(seen[kk]||data[kk*4+3]<=20) continue;
+        seen[kk]=1; stack.push(kk);
+      }
+    }
+    comps.push({cells, pale:pale/cells.length, span:Math.min(maxx-minx+1, maxy-miny+1)});
+  }
+  comps.sort((a,b)=>b.cells.length-a.cells.length);
+  if(!comps.length) return;
+  const limit=comps[0].cells.length*0.04;
+  comps.forEach((comp,i)=>{
+    if(i===0) return;
+    const speck=comp.cells.length<40;
+    const strip=comp.pale>=0.6 && comp.span<=10 && comp.cells.length<limit;
+    if(!speck && !strip) return;
+    comp.cells.forEach(k=>{data[k*4+3]=0;});
+  });
+}
+function restoreWhiteLid(data,w,h){
+  const N=w*h;
+  const minAt=(k)=>Math.min(data[k*4], data[k*4+1], data[k*4+2]);
+  let borderMin=255;
+  for(let x=0;x<w;x++) borderMin=Math.min(borderMin, minAt(x), minAt((h-1)*w+x));
+  for(let y=0;y<h;y++) borderMin=Math.min(borderMin, minAt(y*w), minAt(y*w+w-1));
+  if(borderMin!==255) return;
+  const seen=new Uint8Array(N), stack=[];
+  const push=(x,y)=>{
+    const k=y*w+x;
+    if(seen[k] || minAt(k)<255) return;
+    seen[k]=1; stack.push(k);
+  };
+  for(let x=0;x<w;x++){push(x,0); push(x,h-1);}
+  for(let y=0;y<h;y++){push(0,y); push(w-1,y);}
+  while(stack.length){
+    const k=stack.pop(), x=k%w, y=(k/w)|0;
+    if(x+1<w) push(x+1,y);
+    if(x>0) push(x-1,y);
+    if(y+1<h) push(x,y+1);
+    if(y>0) push(x,y-1);
+  }
+  let minx=w, miny=h, maxx=-1, maxy=-1;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    if(data[(y*w+x)*4+3]<=20) continue;
+    if(x<minx) minx=x; if(y<miny) miny=y; if(x>maxx) maxx=x; if(y>maxy) maxy=y;
+  }
+  if(maxx<0) return;
+  let addN=0, addPale=0, comp=0;
+  let minx2=w, miny2=h, maxx2=-1, maxy2=-1;
+  for(let k=0;k<N;k++){
+    if(seen[k]) continue;
+    comp++;
+    const x=k%w, y=(k/w)|0;
+    if(x<minx2) minx2=x; if(y<miny2) miny2=y; if(x>maxx2) maxx2=x; if(y>maxy2) maxy2=y;
+    if(data[k*4+3]>20) continue;
+    addN++;
+    if(minAt(k)>=248) addPale++;
+  }
+  const grow=Math.max(minx-minx2, miny-miny2, maxx2-maxx, maxy2-maxy);
+  if(grow<24 || addN<=400 || addPale/addN<0.9 || comp>=0.55*N) return;
+  for(let k=0;k<N;k++){
+    if(seen[k] || data[k*4+3]>20) continue;
+    data[k*4+3]=255;
+  }
+}
+function stripPaleFringe(data,w,h){
+  const N=w*h;
+  const paleAt=(k)=>{
+    if(data[k*4+3]<=20) return false;
+    const mn=Math.min(data[k*4], data[k*4+1], data[k*4+2]);
+    return mn>=238 && Math.max(data[k*4], data[k*4+1], data[k*4+2])-mn<=20;
+  };
+  const seen=new Uint8Array(N);
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    const start=y*w+x;
+    if(seen[start] || !paleAt(start)) continue;
+    const stack=[start], cells=[];
+    seen[start]=1;
+    while(stack.length){
+      const k=stack.pop(); cells.push(k);
+      const cx=k%w, cy=(k/w)|0;
+      const next=[[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]];
+      for(let d=0;d<4;d++){
+        const xx=next[d][0], yy=next[d][1];
+        if(xx<0||yy<0||xx>=w||yy>=h) continue;
+        const kk=yy*w+xx;
+        if(seen[kk] || !paleAt(kk)) continue;
+        seen[kk]=1; stack.push(kk);
+      }
+    }
+    if(cells.length<24) continue;
+    const mark=new Uint8Array(N);
+    for(let n=0;n<cells.length;n++) mark[cells[n]]=1;
+    let touchProd=0, touchEdge=0, boundary=0;
+    for(let n=0;n<cells.length;n++){
+      const k=cells[n], cx=k%w, cy=(k/w)|0;
+      let edge=false, prod=false, isB=false;
+      const next=[[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]];
+      for(let d=0;d<4;d++){
+        const xx=next[d][0], yy=next[d][1];
+        if(xx<0||yy<0||xx>=w||yy>=h || data[(yy*w+xx)*4+3]<=20){edge=true; isB=true; continue;}
+        if(mark[yy*w+xx]) continue;
+        prod=true; isB=true;
+      }
+      if(!isB) continue;
+      boundary++;
+      if(prod) touchProd++;
+      if(edge) touchEdge++;
+    }
+    if(touchEdge/Math.max(1,boundary)>=0.42 && touchProd/Math.max(1,boundary)<=0.62){
+      for(let n=0;n<cells.length;n++) data[cells[n]*4+3]=0;
+    }
+  }
+}
+function bleedEdge(data,w,h){
+  const src=new Uint8ClampedArray(data);
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    const i=(y*w+x)*4;
+    if(src[i+3]>20) continue;
+    let found=-1;
+    for(let rad=1;rad<=2&&found<0;rad++){
+      const dirs=[[rad,0],[-rad,0],[0,rad],[0,-rad]];
+      for(let d=0;d<dirs.length;d++){
+        const xx=x+dirs[d][0], yy=y+dirs[d][1];
+        if(xx<0||yy<0||xx>=w||yy>=h) continue;
+        const j=(yy*w+xx)*4;
+        if(src[j+3]>20){found=j; break;}
+      }
+    }
+    if(found>=0){data[i]=src[found]; data[i+1]=src[found+1]; data[i+2]=src[found+2];}
+    else {data[i]=0; data[i+1]=0; data[i+2]=0;}
+  }
+}
 function knockOut(image){
   const w=image.width, h=image.height, data=image.data, N=w*h;
   const mnAt=(k)=>{const i=k*4; return Math.min(data[i], data[i+1], data[i+2]);};
@@ -666,15 +845,26 @@ function knockOut(image){
       kind="near";
     }else data.set(before);
   }
-  info=metrics();
-  let gray=0, opaque=0;
-  for(let k=0;k<N;k++){
-    if(data[k*4+3]<=20) continue;
-    opaque++;
-    if(chAt(k)<=14 && mnAt(k)>=150 && mnAt(k)<=215) gray++;
+  const judged=()=>{
+    const now=metrics();
+    let gray=0, opaque=0;
+    for(let k=0;k<N;k++){
+      if(data[k*4+3]<=20) continue;
+      opaque++;
+      if(chAt(k)<=14 && mnAt(k)>=150 && mnAt(k)<=215) gray++;
+    }
+    return kind!=="photo" && now.fill<0.97 && now.opaque>0.04*N && !(now.fill>0.85 && gray/Math.max(1,opaque)>0.55);
+  };
+  if(kind!=="photo"){
+    peelFringe(data,w,h);
+    dropLoose(data,w,h);
+    restoreWhiteLid(data,w,h);
   }
-  const solid=kind!=="photo" && info.fill<0.97 && info.opaque>0.04*N && !(info.fill>0.85 && gray/Math.max(1,opaque)>0.55);
-  return solid;
+  const ready=judged();
+  if(kind!=="photo") stripPaleFringe(data,w,h);
+  bleedEdge(data,w,h);
+  info=metrics();
+  return judged() || (ready && info.opaque>0.04*N);
 }
 let cutChain=Promise.resolve();
 const cutWait={};
@@ -730,7 +920,7 @@ function makeStage(host, mode){
   const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
   if(!gl) return null;
   const vs=shader(gl, gl.VERTEX_SHADER, "attribute vec3 aPos;attribute vec2 aUv;uniform mat4 uMvp;varying vec2 vUv;void main(){vUv=aUv;gl_Position=uMvp*vec4(aPos,1.0);}");
-  const fs=shader(gl, gl.FRAGMENT_SHADER, "precision mediump float;varying vec2 vUv;uniform sampler2D uTex;uniform float uMode;uniform float uPart;uniform float uCut;void main(){if(uCut>0.5 && vUv.x<uCut) discard; if(uCut<-0.5 && vUv.x>=-uCut) discard; if(uPart>=0.0){float band=floor((1.0-vUv.y)*3.0); if(abs(band-uPart)>0.1) discard;} vec4 c=texture2D(uTex,vUv); if(c.a<0.12) discard; if(uMode>0.5){gl_FragColor=vec4(0.16,0.14,0.14,c.a);} else {vec3 rgb=c.rgb*1.18+vec3(0.05); float rim=smoothstep(0.0,0.18,c.a)*(1.0-smoothstep(0.18,0.55,c.a)); gl_FragColor=vec4(rgb+rim*0.22,c.a);} }");
+  const fs=shader(gl, gl.FRAGMENT_SHADER, "precision mediump float;varying vec2 vUv;uniform sampler2D uTex;uniform float uMode;uniform float uPart;uniform float uCut;void main(){if(uCut>0.5 && vUv.x<uCut) discard; if(uCut<-0.5 && vUv.x>=-uCut) discard; if(uPart>=0.0){float band=floor((1.0-vUv.y)*3.0); if(abs(band-uPart)>0.1) discard;} vec4 c=texture2D(uTex,vUv); if(c.a<0.08) discard; if(uMode>0.5){gl_FragColor=vec4(0.16,0.14,0.14,c.a);} else {gl_FragColor=vec4(c.rgb,c.a);} }");
   const prog=gl.createProgram();
   gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
   const buf=gl.createBuffer();
@@ -751,6 +941,7 @@ function makeStage(host, mode){
     const w=Math.max(1, host.clientWidth), h=Math.max(1, host.clientHeight);
     canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
     gl.viewport(0,0,canvas.width,canvas.height);
+    updateFit();
   }
   function perspective(aspect){
     const f=1.7, n=0.1, far=20;
@@ -768,7 +959,21 @@ function makeStage(host, mode){
     const ry=new Float32Array([cy,0,-sy,0, 0,1,0,0, sy,0,cy,0, 0,0,0,1]);
     const rx=new Float32Array([1,0,0,0, 0,cx,sx,0, 0,-sx,cx,0, 0,0,0,1]);
     const t=new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, part.ox||0, part.oy||0, (part.oz||0)+(part.z||0)-1.55, 1]);
-    return multiply(t, multiply(ry, rx));
+    const s=host._fit||1;
+    const sc=new Float32Array([s,0,0,0, 0,s,0,0, 0,0,s,0, 0,0,0,1]);
+    return multiply(t, multiply(ry, multiply(rx, sc)));
+  }
+  function updateFit(){
+    const geo=host._geo;
+    if(!geo || !geo.hw){host._fit=1; return;}
+    const aspect=canvas.width/Math.max(1, canvas.height);
+    const yaw=0.55, pitch=0.16, f=1.7;
+    const halfW=geo.hw*Math.cos(yaw)+geo.depth*Math.sin(yaw);
+    const halfH=geo.hh*Math.cos(pitch)+geo.depth*Math.sin(pitch);
+    const dist=Math.max(0.4, 1.55-geo.depth);
+    const ndcX=(f/aspect)*halfW/dist;
+    const ndcY=f*halfH/dist;
+    host._fit=Math.min(1, 0.9/Math.max(ndcX, ndcY, 0.001));
   }
   function drawMesh(verts, part, shade){
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -828,6 +1033,7 @@ function makeStage(host, mode){
       if(!alive) return;
       host._geo=buildGeometry(source);
       parts=host._geo.parts;
+      updateFit();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -847,14 +1053,15 @@ function buildGeometry(canvas){
   const cols=new Array(w).fill(0);
   for(let y=0;y<h;y++) for(let x=0;x<w;x++) if(alpha(x,y)>20){opaque++; cols[x]++; minx=Math.min(minx,x); maxx=Math.max(maxx,x); miny=Math.min(miny,y); maxy=Math.max(maxy,y);}
   const aspect=(maxx-minx+1)/Math.max(1, maxy-miny+1);
-  const hh=0.62, hw=Math.min(0.78, hh*aspect), depth=0.16;
+  const hh=0.54, hw=Math.min(0.72, hh*aspect), depth=0.16;
+  const u0=minx/w, u1=(maxx+1)/w, vBottom=1-(maxy+1)/h, vTop=1-miny/h;
   const front=new Float32Array([
-    -hw,-hh,depth, 0,0,  hw,-hh,depth, 1,0,  hw,hh,depth, 1,1,
-    -hw,-hh,depth, 0,0,  hw,hh,depth, 1,1,  -hw,hh,depth, 0,1
+    -hw,-hh,depth, u0,vBottom,  hw,-hh,depth, u1,vBottom,  hw,hh,depth, u1,vTop,
+    -hw,-hh,depth, u0,vBottom,  hw,hh,depth, u1,vTop,  -hw,hh,depth, u0,vTop
   ]);
   const back=new Float32Array([
-    -hw,-hh,-depth, 0,0,  hw,hh,-depth, 1,1,  hw,-hh,-depth, 1,0,
-    -hw,-hh,-depth, 0,0,  -hw,hh,-depth, 0,1,  hw,hh,-depth, 1,1
+    -hw,-hh,-depth, u0,vBottom,  hw,hh,-depth, u1,vTop,  hw,-hh,-depth, u1,vBottom,
+    -hw,-hh,-depth, u0,vBottom,  -hw,hh,-depth, u0,vTop,  hw,hh,-depth, u1,vTop
   ]);
   let parts=[{cut:0}];
   const seen=new Uint8Array(w*h);
@@ -883,7 +1090,7 @@ function buildGeometry(canvas){
     const cut=((blobs[0].cut+blobs[1].cut)/2);
     parts=[{cut:-cut},{cut:cut}];
   }
-  return {front, back, parts, opaque};
+  return {front, back, parts, opaque, hw, hh, depth};
 }
 function stopStages(){
   [heroStage, ritualStage, productStage].forEach(stage=>{ if(stage) stage.stop(); });

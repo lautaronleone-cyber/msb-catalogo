@@ -10,6 +10,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const html = readFileSync('index.html', 'utf8');
 const datos = html.match(/const D\s*=\s*(\[[\s\S]*?\])\s*;\s*const NUM/);
 if (!datos) throw new Error('index.html no tiene la lista de productos (const D=[…];const NUM)');
+const PIE = /<footer>[\s\S]*?<\/footer>/;
 for (const marca of ['<head>', '</head>', '</body>']) if (!html.includes(marca)) throw new Error('index.html no tiene ' + marca);
 
 const todos = JSON.parse(datos[1]);
@@ -18,7 +19,8 @@ const productos = limpiar(todos, conFoto);
 const sinFoto = todos.filter(x => !conFoto(x.id)).map(x => x.id);
 
 const lista = JSON.stringify(productos).replace(/</g, '\\u003c');
-const base = html.replace(datos[1], () => lista);
+const base = html.replace(datos[1], () => lista)
+  .replace(PIE, () => '<footer>Precios desde, en pesos argentinos. Confirmá precio final y disponibilidad por WhatsApp. Productos sujetos a stock.</footer>');
 
 // Arma la página con su título y la vista previa que muestra WhatsApp al compartir el link.
 function pagina({ titulo, texto, imagen, camino }) {
@@ -57,4 +59,6 @@ for (const x of productos) {
     imagen: `img/products/${x.id}.jpg`, camino: ruta(x),
   }));
 }
+const sinPrecio = productos.filter(x => !x.precio).map(x => x.id);
+if (sinPrecio.length) console.log(`Sin precio, dicen «Consultá el precio» (${sinPrecio.length}): ${sinPrecio.join(', ')}`);
 console.log(`Catálogo listo: ${productos.length} productos con su link` + (sinFoto.length ? `. Sin foto, no se publican: ${sinFoto.join(', ')}` : ''));

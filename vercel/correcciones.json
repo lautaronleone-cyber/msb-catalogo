@@ -1,0 +1,8 @@
+{
+ "tamanos": {
+  "PER-012": "100 ml", "PER-013": "100 ml", "PER-014": "100 ml", "PER-019": "100 ml", "PER-024": "100 ml", "PER-028": "100 ml",
+  "PER-081": "250 ml", "PER-083": "250 ml", "PER-084": "250 ml",
+  "BEL-002": "75 ml", "BEL-003": "30 ml", "BEL-005": "55 g", "BEL-006": "55 g", "BEL-007": "155 g · 70 pads"
+ },
+ "unidad": { "BEL-004": "la unidad", "BEL-010": "el sachet" }
+}

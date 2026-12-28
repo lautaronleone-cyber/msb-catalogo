@@ -44,9 +44,10 @@
   // ---------- Lista ----------
   const nombre = x => [x.marca, x.prod].filter(Boolean).join(' ');
   const meta = x => [x.pres, x.dur && 'Duración ' + x.dur].filter(Boolean).join(' · ');
+  const precio = x => x.precio ? `<div class="pr">${esc(x.precio)}</div>` : '<div class="pr no">Consultá el precio</div>';
   const tarjeta = x => `<div class="card"><a class="ver" href="${esc(x.url)}" data-id="${esc(x.id)}" tabindex="-1" aria-hidden="true">${thumb(x)}</a>`
     + `<div class="info"><a class="nm ver" href="${esc(x.url)}" data-id="${esc(x.id)}">${esc(nombre(x))}</a>`
-    + (x.ref ? `<div class="mt ref">${esc(x.ref)}</div>` : '') + (meta(x) ? `<div class="mt">${esc(meta(x))}</div>` : '')
+    + (x.ref ? `<div class="mt ref">${esc(x.ref)}</div>` : '') + (meta(x) ? `<div class="mt">${esc(meta(x))}</div>` : '') + precio(x)
     + `<a class="btn" target="_blank" rel="noopener" href="${esc(link(x))}">Consultar</a></div></div>`;
 
   function pintar() {
@@ -70,6 +71,10 @@
   const css = document.createElement('style');
   css.textContent = `
 a.ver{color:inherit;text-decoration:none}
+.pr{font-weight:800;font-size:1.05rem;margin-top:6px}
+.pr.no{font-weight:400;font-size:.88rem;color:var(--mut)}
+.ficha .pr{font-size:1.35rem;margin-top:10px}
+.ficha .pr.no{font-size:1rem}
 a.nm.ver:hover{text-decoration:underline}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ficha{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);overflow:auto}
@@ -99,7 +104,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   }
   function abrirProducto(x) {
     abrir(`<div class="foto"><img src="img/products/${esc(x.id)}.jpg" alt="${esc(nombre(x))}"></div><div class="cuerpo"><h3 id="ficha-t">${esc(nombre(x))}</h3>`
-      + (x.ref ? `<div class="mt ref">${esc(x.ref)}</div>` : '') + (meta(x) ? `<div class="mt">${esc(meta(x))}</div>` : '')
+      + (x.ref ? `<div class="mt ref">${esc(x.ref)}</div>` : '') + (meta(x) ? `<div class="mt">${esc(meta(x))}</div>` : '') + precio(x)
       + `<div class="acc"><a class="btn" target="_blank" rel="noopener" href="${esc(link(x))}">Consultar por WhatsApp</a>`
       + `<button class="sec" type="button" data-compartir="${esc(x.id)}">Compartir</button></div></div>`, nombre(x) + ' · MSB Shop');
   }

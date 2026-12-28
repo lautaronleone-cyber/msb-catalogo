@@ -68,13 +68,17 @@ function historial() {
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
+// IDs históricos que duplican otro ID del catálogo y no deben aparecer en «por encargo».
+const OCULTOS_ENCARGO = new Set([
+  'DIS-005', // Mismo producto que DIS-006 (Azzaro Forever Wanted Absolu)
+]);
 const respaldo = existsSync(RESPALDO) ? JSON.parse(readFileSync(RESPALDO, 'utf8')) : [];
 const idsHoy = new Set(todos.map(p => p.id)), clavesHoy = new Set(todos.map(clave));
 const conocidos = new Map([...todos, ...agregados].map(p => [p.id, soloCatalogo(p)])), viejos = [];
 for (const p of [...historial(), ...respaldo, ...agregados]) {
   if (!p || !p.id || conocidos.has(p.id)) continue;
   conocidos.set(p.id, soloCatalogo(p));
-  if (idsHoy.has(p.id)) continue;
+  if (idsHoy.has(p.id) || OCULTOS_ENCARGO.has(p.id)) continue;
   if (clavesHoy.has(clave(p))) continue; // el mismo producto ya está en stock con otro ID
   if (!conFoto(p.id)) continue; // sin foto no se publica
   clavesHoy.add(clave(p)); viejos.push(soloCatalogo(p));

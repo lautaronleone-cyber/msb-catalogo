@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSB Fragancias · Perfumes, cosmética y belleza</title>
+<meta name="description" content="Perfumes árabes y de diseñador, body splash, cosmética y belleza. Mirá lo que hay en stock o pedí por encargo lo que buscás.">
+<meta property="og:title" content="MSB Fragancias"><meta property="og:description" content="Perfumes, cosmética y belleza. En stock y por encargo.">
+<meta name="theme-color" content="#000000"><link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--sup:#141414;--lin:#333;--tx:#fff;--mut:#b4b4b4;--rojo:#ff1a1a;--roja:#c40d0d;--wa:#25d366;--tit:"Barlow Condensed","Arial Narrow",sans-serif;--pad:max(16px,calc((100vw - 1180px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+h1,h2{font:italic 800 clamp(2.1rem,6vw,3.4rem)/1 var(--tit);text-wrap:balance}
+header{padding:22px var(--pad) 24px;display:grid;gap:20px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo i{flex:none;width:108px;height:56px;background:url(img/logo.png) -17px -20px/131px auto no-repeat}
+.logo b{font:italic 700 1.5rem/1 var(--tit);letter-spacing:.04em;border-left:2px solid var(--rojo);padding:6px 0 6px 14px}
+.partes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.partes a{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:12px;border-radius:10px;background:var(--sup);color:var(--tx);text-decoration:none;font-weight:500;line-height:1.2}
+.partes b{font:italic 800 2rem/1 var(--tit)}
+.partes a:first-child{background:var(--roja)}
+.partes a:hover{text-decoration:underline}
+.barra{position:sticky;top:0;z-index:5;background:#000;border-block:1px solid var(--lin);padding:10px var(--pad) 8px}
+.campos{display:flex;gap:8px}
+input,select{font:inherit;font-size:16px;color:var(--tx);background:var(--sup);border:1px solid #6b6b6b;border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+input::placeholder{color:var(--mut)}
+.campos select{flex:none;width:auto;max-width:42%}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px calc(var(--pad)*-1) 0;padding:2px var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-weight:500;color:var(--tx);background:none;border:1px solid #6b6b6b;border-radius:99px;min-height:44px;padding:0 15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tx);color:#000;border-color:var(--tx)}
+.parte{padding:36px var(--pad) 44px}
+.parte>p{color:var(--mut);max-width:60ch;margin-top:8px}
+.agotado{background:#1c0606}.agotado>p{color:#dcbcbc}
+.g{margin-top:30px}
+h3{font-size:1.15rem;font-weight:700;margin-bottom:12px}h3 span{color:var(--mut);font-weight:400}
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+@media(min-width:680px){.grilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}}
+.p{display:flex;flex-direction:column}
+.foto{aspect-ratio:1;background:#fff;border-radius:10px;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
+.foto img{width:100%;height:100%;object-fit:contain;padding:6%;display:block}
+.agotado .foto img{filter:grayscale(.75);opacity:.75}
+.sinfoto{color:#555;font-size:.9rem}
+.marca{color:var(--mut);font-size:.88rem}
+h4{font-size:1.02rem;font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+.ref,.meta{font-size:.88rem;line-height:1.35;margin-top:4px;color:var(--mut)}.ref{color:#ff9c9c}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:10px;padding:6px 10px;font-weight:700;text-decoration:none;line-height:1.15}
+.p .b{margin-top:auto}.p .b::before{content:none}.p>:nth-last-child(2){margin-bottom:12px}
+.si{background:var(--tx);color:#000}.si:hover{background:#ddd}
+.no{border:1.5px solid var(--tx);color:var(--tx)}.no:hover{background:var(--tx);color:#000}
+.ver{display:block;width:100%;margin-top:22px;min-height:48px;font:inherit;font-weight:700;color:var(--tx);background:none;border:1px solid #6b6b6b;border-radius:10px;cursor:pointer}.ver:hover{border-color:var(--tx)}
+.g:not(.todo) .mas{display:none}
+.nada{margin-top:22px;padding:16px;border-radius:10px;background:var(--sup)}.nada a{color:var(--tx);font-weight:700}
+.pedir{background:var(--roja);padding:48px var(--pad)}
+.pedir .dos{display:grid;gap:26px}
+.pedir p{margin-top:12px;max-width:46ch}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:700}label small{font-weight:400;font-size:.9rem}
+form input,form select{background:#000;border-color:#000}
+form .b{border:0;font:inherit;font-weight:700;background:var(--wa);color:#04210f;min-height:52px;cursor:pointer}form .b:hover{filter:brightness(1.08)}
+@media(min-width:760px){header{grid-template-columns:1fr 1.15fr;align-items:end;padding-top:32px}.logo{grid-column:1/-1}.pedir .dos{grid-template-columns:1fr 1fr;gap:56px}}
+footer{padding:28px var(--pad) 40px;color:var(--mut);font-size:.92rem}footer a{color:var(--tx)}footer p+p{margin-top:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header>
+ <div class="logo"><i role="img" aria-label="MSB"></i><b>FRAGANCIAS</b></div>
+ <h1>Perfumes, cosmética y belleza</h1>
+ <nav class="partes" aria-label="Secciones">
+  <a href="#stock"><b>{{N_STOCK}}</b>En stock</a>
+  <a href="#encargo"><b>{{N_AGOTADOS}}</b>Fuera de stock, por encargo</a>
+  <a href="#pedir"><b>+</b>Pedí otro producto</a>
+ </nav>
+</header>
+<div class="barra" role="search">
+ <div class="campos"><input id="q" type="search" placeholder="Buscar perfume o marca" aria-label="Buscar perfume, marca o producto" autocomplete="off">
+ <select id="genero" aria-label="Para quién"><option value="">Para todos</option><option>Masculinos</option><option>Femeninos</option><option>Unisex</option></select></div>
+ <div class="chips" id="chips"><button type="button" data-t="" aria-pressed="true">Todo</button><button type="button" data-t="arabes" aria-pressed="false">Árabes</button><button type="button" data-t="disenador" aria-pressed="false">Diseñador</button><button type="button" data-t="splash" aria-pressed="false">Body splash</button><button type="button" data-t="piel" aria-pressed="false">Piel</button><button type="button" data-t="pelo" aria-pressed="false">Pelo</button></div>
+</div>
+<main>
+<section class="parte" id="stock"><h2>En stock</h2><p>Consultá el precio por WhatsApp.</p>
+{{STOCK}}
+<p class="nada" hidden>No hay resultados en stock. Fijate más abajo <a href="#encargo">lo que se pide por encargo</a> o <a href="#pedir">pedinos otro producto</a>.</p></section>
+<section class="parte agotado" id="encargo"><h2>Fuera de stock, pedido por encargo</h2><p>Ya los tuvimos y se agotaron. Encargalo y te pasamos precio y demora por WhatsApp.</p>
+{{AGOTADOS}}
+<p class="nada" hidden>No hay resultados entre los agotados. <a href="#pedir">Pedinos el producto que buscás</a>.</p></section>
+<section class="pedir" id="pedir"><div class="dos"><div><h2>¿Buscás algo que no está en la lista?</h2><p>Pedilo por encargo, aunque nunca lo hayamos tenido. Puede ser un perfume, un cosmético o un producto de belleza. Te respondemos por WhatsApp con precio y demora.</p></div>
+<form id="f"><label for="f-tipo">Qué es<select id="f-tipo"><option>Perfume</option><option>Body splash</option><option>Cosmética</option><option>Cuidado de la piel</option><option>Cuidado del pelo</option><option>Otro producto de belleza</option></select></label>
+<label for="f-prod">Marca y nombre<input id="f-prod" required maxlength="120" placeholder="Por ejemplo, Lattafa Yara Elixir" autocomplete="off"></label>
+<label for="f-det"><span>Tamaño, tono o detalle <small>(opcional)</small></span><input id="f-det" maxlength="160" autocomplete="off"></label>
+<button class="b" type="submit">Pedir por WhatsApp</button></form></div></section>
+</main>
+<footer><p>MSB Fragancias, parte de MSB Shop. Instagram: <a href="https://www.instagram.com/msb.fragancias/" target="_blank" rel="noopener">@msb.fragancias</a></p><p>El stock puede cambiar durante el día. Confirmalo por WhatsApp antes de comprar.</p></footer>
+<script>
+{
+const C={{CONFIG}},$=s=>document.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let tipo='',tocado=false;
+const filtrar=()=>{
+ const pal=plano($('#q').value).split(/\s+/).filter(Boolean),gen=$('#genero').value,activo=!!(pal.length||tipo||gen);
+ $$('.parte').forEach(parte=>{let total=0;
+  $$('.g',parte).forEach(g=>{const va=(!tipo||g.dataset.t===tipo)&&(!gen||g.dataset.s===gen);let n=0;
+   $$('.p',g).forEach(p=>{const ok=va&&pal.every(w=>p.dataset.b.includes(w));p.hidden=!ok;n+=ok});
+   g.hidden=!n;total+=n;g.classList.toggle('todo',activo||!!g.dataset.abierto);
+   g.querySelector('h3 span').textContent=n;const v=g.querySelector('.ver');if(v)v.hidden=activo||!!g.dataset.abierto});
+  parte.querySelector('.nada').hidden=!!total});
+ if(!tocado)$('#f-prod').value=pal.length&&!$('.p:not([hidden])')?$('#q').value.trim():'';
+};
+const arriba=()=>{const y=$('#stock').getBoundingClientRect().top;if(y<0)$('#stock').scrollIntoView({behavior:'instant'})};
+$('#q').oninput=()=>{filtrar();arriba()};
+$('#genero').onchange=()=>{filtrar();arriba()};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.t;
+ // Piel, pelo y body splash no se separan por género
+ const sin=['splash','piel','pelo'].includes(tipo);if(sin)$('#genero').value='';$('#genero').disabled=sin;
+ $$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));filtrar();arriba()};
+$('main').addEventListener('click',e=>{const v=e.target.closest('.ver');if(!v)return;const g=v.closest('.g');g.dataset.abierto=1;g.classList.add('todo');v.hidden=true;g.querySelector('.mas a')?.focus({preventScroll:true})});
+$('#f-prod').oninput=()=>{tocado=true};
+$('#f').onsubmit=e=>{e.preventDefault();const prod=$('#f-prod').value.trim(),det=$('#f-det').value.trim();
+ if(!prod){$('#f-prod').value='';$('#f-prod').reportValidity();return}
+ const t=`${C.saludo} Quiero pedir por encargo algo que no está en la web. ${$('#f-tipo').value}: ${prod}.${det?` Detalle: ${det}.`:''} ¿Me pasás precio y demora?`;
+ window.open(`https://wa.me/${C.num}?text=${encodeURIComponent(t)}`,'_blank','noopener')};
+filtrar();
+}
+</script></body></html>

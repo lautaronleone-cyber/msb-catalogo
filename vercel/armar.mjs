@@ -14,6 +14,14 @@ const PIE = /<footer>[\s\S]*?<\/footer>/;
 for (const marca of ['<head>', '</head>', '</body>']) if (!html.includes(marca)) throw new Error('index.html no tiene ' + marca);
 
 const todos = JSON.parse(datos[1]);
+// Productos con stock que el bot todavía no manda. Si el bot suma alguno, manda el del bot. Van al final de su sección.
+// Ojo: al venderse el último hay que sacarlo de agregados.json, porque el bot no lo puede ocultar.
+for (const x of JSON.parse(readFileSync('vercel/agregados.json', 'utf8'))) {
+  if (todos.some(y => y.id === x.id)) continue;
+  const i = todos.findLastIndex(y => y.cat === x.cat && y.sec === x.sec);
+  if (i < 0) throw new Error(`agregados.json: ${x.id} tiene una sección que no existe (${x.cat} · ${x.sec})`);
+  todos.splice(i + 1, 0, x);
+}
 const conFoto = id => existsSync(`img/products/${id}.jpg`);
 const productos = limpiar(todos, conFoto);
 const sinFoto = todos.filter(x => !conFoto(x.id)).map(x => x.id);

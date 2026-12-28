@@ -1,0 +1,9 @@
+[
+ {"id": "PER-090", "cat": "Perfumes árabes", "sec": "Femeninos", "marca": "Lattafa", "prod": "Yara Elixir EDP", "pres": "100 ml", "ref": "", "dur": ""},
+ {"id": "PER-093", "cat": "Perfumes árabes", "sec": "Masculinos", "marca": "Rasasi", "prod": "Hawas Ice", "pres": "100 ml", "ref": "", "dur": ""},
+ {"id": "DIS-059", "cat": "Perfumes de diseñador", "sec": "Femeninos", "marca": "Calvin Klein", "prod": "CK In2u For Her EDT", "pres": "100 ml", "ref": "", "dur": ""},
+ {"id": "TEC-051", "cat": "Tecnología y lifestyle", "sec": "Audio", "marca": "", "prod": "Parlante KTS-1338 Bluetooth", "pres": "RÉPLICA", "ref": "", "dur": ""},
+ {"id": "TEC-053", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Xiaomi", "prod": "Tag localizador", "pres": "", "ref": "", "dur": ""},
+ {"id": "TEC-054", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Xiaomi", "prod": "Afeitadora Shaver S200", "pres": "", "ref": "", "dur": ""},
+ {"id": "TEC-057", "cat": "Tecnología y lifestyle", "sec": "Hogar y bienestar", "marca": "Hengda", "prod": "Hidrolavadora portátil YQ30057", "pres": "Con 2 baterías", "ref": "", "dur": ""}
+]

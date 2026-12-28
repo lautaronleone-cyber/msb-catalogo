@@ -3,5 +3,6 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "node vercel/armar.mjs",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/p/:producto", "destination": "/index.html" }]
 }

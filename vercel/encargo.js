@@ -1,4 +1,4 @@
-// Pedidos por encargo: aviso arriba, tarjeta al final y botón cuando la búsqueda no encuentra nada.
+// Pedidos por encargo: tarjeta al final y botón cuando la búsqueda no encuentra nada.
 // Solo se usa en Vercel: lo agrega vercel/armar.mjs al publicar. Toma el número (NUM) y el buscador del catálogo.
 (() => {
   const css = document.createElement('style');
@@ -28,7 +28,6 @@
 
   const lista = document.getElementById('list'), buscador = document.getElementById('q');
   const TITULO = '¿El producto que buscás no está en stock?', TEXTO = 'Lo podés encargar. Escribinos por WhatsApp y decinos cuál querés.';
-  document.querySelector('header').after(envolver(bloque(TITULO, TEXTO)));
   const final = envolver(bloque(TITULO, TEXTO));
   lista.after(final);
 

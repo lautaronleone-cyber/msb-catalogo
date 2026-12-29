@@ -1,0 +1,8 @@
+[
+ { "id": "PER-029", "foto": "029", "marca": "Rayhaan", "nombre": "Jungle Vibe", "salida": "bergamota y pomelo", "corazon": "higo y hojas de violeta", "fondo": "sándalo y almizcle", "alto": 60, "color": "#8fd14f", "aire": "gota", "piezas": [1, 2, 3, 5, 6] },
+ { "id": "PER-053", "foto": "053", "marca": "Rayhaan", "nombre": "Tropical Vibe", "salida": "mango, ananá y bergamota", "corazon": "coco y flores blancas", "fondo": "almizcle, ámbar y sándalo", "alto": 60, "color": "#ff8a3d", "aire": "brasa", "piezas": [1, 2, 3, 4, 5, 6] },
+ { "id": "PER-033", "foto": "033", "marca": "Maison Alhambra", "nombre": "Jean Lowe Azur", "salida": "bergamota y mandarina", "corazon": "naranja", "fondo": "jengibre y ámbar gris", "alto": 76, "color": "#4db8ff", "aire": "burbuja", "piezas": [1, 2, 3, 4, 6] },
+ { "id": "PER-093", "foto": "093", "marca": "Rasasi", "nombre": "Hawas Ice", "salida": "manzana, limón y anís estrellado", "corazon": "ciruela y cardamomo", "fondo": "almizcle, ámbar y musgo", "alto": 72, "color": "#b9ccff", "aire": "nieve", "piezas": [1, 2, 3, 4, 5, 6] },
+ { "id": "PER-001", "foto": "001", "marca": "Afnan", "nombre": "9PM", "salida": "manzana, canela y lavanda", "corazon": "azahar", "fondo": "vainilla, haba tonka y ámbar", "alto": 80, "color": "#c77dff", "aire": "brasa", "piezas": [1, 2, 3, 4, 5, 6] },
+ { "id": "PER-064", "foto": "064", "marca": "Lattafa", "nombre": "Yara Candy", "salida": "mandarina verde y grosella negra", "corazon": "caramelo de frutilla y gardenia", "fondo": "vainilla, sándalo y almizcle", "alto": 80, "color": "#ff7fa5", "aire": "azucar", "piezas": [1, 2, 3, 4, 5, 6] }
+]

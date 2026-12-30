@@ -73,6 +73,8 @@ const grupoDe = p => {
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const VISIBLES = 8;
+const IGUALES = { 'Giorgio Armani': 'Armani' }; // la misma marca escrita de dos formas
+const marcaDe = p => IGUALES[p.marca] || p.marca || 'MSB';
 
 // Datos que muestran la tarjeta, la portada y el carrito. El precio sale de la misma función que usa msbshop.
 const [fichas, carrito] = [new Map(), {}];
@@ -88,15 +90,15 @@ function ficha(p, hay) {
   return f;
 }
 function tarjeta(p, hay, i) {
-  const { nombre, corto, pres, ref, precio } = ficha(p, hay);
+  const { nombre, corto, pres, ref, precio, numero } = ficha(p, hay);
   const meta = [pres, p.dur && `dura ${p.dur}`].filter(Boolean).join(' · ');
   const foto = existsSync(join(RAIZ, `img/products/${p.id}.jpg`))
     ? `<img src="img/products/${p.id}.jpg" alt="${esc(nombre)}" width="300" height="300" loading="lazy" decoding="async">` : '<span class="sinfoto">Foto en camino</span>';
-  return `<li class="p${i >= VISIBLES ? ' mas' : ''}" data-b="${esc(plano([nombre, pres, ref, p.sec].join(' ')))}"><div class="foto">${foto}</div>`
-    + `<p class="marca">${esc(p.marca || 'MSB')}</p><h4>${esc(corto)}</h4>`
+  return `<li class="p${i >= VISIBLES ? ' mas' : ''}" data-id="${p.id}" data-m="${esc(marcaDe(p))}" data-p="${numero}" data-b="${esc(plano([nombre, pres, ref, p.sec].join(' ')))}"><div class="foto">${foto}</div>`
+    + `<p class="marca">${esc(p.marca || 'MSB')}</p><h4><a href="p/${p.id}/" data-ver="${p.id}">${esc(corto)}</a></h4>`
     + (ref ? `<p class="ref">${esc(ref)}</p>` : '') + (meta ? `<p class="meta">${esc(meta)}</p>` : '')
     + `<p class="precio">${esc(precio || (hay ? 'Consultá el precio' : 'Precio a confirmar'))}</p>`
-    + `<button class="b ${hay ? 'si' : 'no'}" type="button" data-mas="${p.id}" aria-label="${hay ? 'Agregar' : 'Encargar'} ${esc(nombre)}">${hay ? 'Agregar' : 'Encargar'}</button></li>`;
+    + `<div class="acc" data-acc="${p.id}"></div></li>`;
 }
 
 // ---------- portada ----------
@@ -108,19 +110,21 @@ const escena = (x, i) => {
 <div class="mesa" style="--alto:${x.alto}%">${x.piezas.map((n, k) => `<i class="pz z${k + 1}"><img ${src}="portada/${x.foto}-${n}.webp" alt="" decoding="async"></i>`).join('')}<div class="frasco"><img ${src}="portada/${x.foto}-frasco.webp" alt="Frasco de ${esc(f.nombre)}" decoding="async"></div></div>
 <div class="txt"><p class="mk">${esc(x.marca)}</p><h2>${esc(x.nombre)}</h2>${f.ref ? `<p class="insp">${esc(f.ref)}</p>` : ''}
 <dl><div><dt>Salida</dt><dd>${esc(x.salida)}</dd></div><div><dt>Corazón</dt><dd>${esc(x.corazon)}</dd></div><div><dt>Fondo</dt><dd>${esc(x.fondo)}</dd></div></dl>
-<div class="compra"><p><b>${esc(f.precio || 'Consultá el precio')}</b><span>${esc(f.pres)}</span></p><button class="b si" type="button" data-mas="${x.id}" aria-label="Agregar ${esc(f.nombre)}">Agregar</button></div></div></article>`;
+<div class="compra"><p><b>${esc(f.precio || 'Consultá el precio')}</b><span>${esc(f.pres)}</span></p><div class="acc" data-acc="${x.id}"></div></div></div></article>`;
 };
 const selector = portada.map((x, i) => `<button type="button" data-ir="${i}"${i ? '' : ' aria-current="true"'} style="--c:${x.color}"><img src="portada/${x.foto}-mini.webp" alt="" width="44" height="60"><span>${esc(x.nombre)}</span></button>`).join('');
 
 const listado = (ps, hay) => GRUPOS.map(([t, g, titulo], n) => {
   const suyos = ps.filter(p => grupoDe(p) === n);
   if (!suyos.length) return '';
-  return `<section class="g" data-t="${t}" data-s="${g}"><h3>${titulo} <span>${suyos.length}</span></h3><ul class="grilla">${suyos.map((p, i) => tarjeta(p, hay, i)).join('\n')}</ul>`
-    + (suyos.length > VISIBLES ? `<button class="ver" type="button">Ver los ${suyos.length}</button>` : '') + '</section>';
+  return `<section class="g" data-t="${t}" data-s="${g}"><div class="gcab"><h3>${titulo} <span>${suyos.length}</span></h3>`
+    + (suyos.length > VISIBLES ? `<button class="ver" type="button">Ver los ${suyos.length}</button>` : '') + `</div><ul class="grilla">${suyos.map((p, i) => tarjeta(p, hay, i)).join('\n')}</ul></section>`;
 }).join('\n');
 
-const datos = { PORTADA: portada.map(escena).join('\n'), SELECTOR: selector, STOCK: listado(stock, true), AGOTADOS: listado(agotados, false), N_STOCK: stock.length, N_AGOTADOS: agotados.length,
-  CONFIG: JSON.stringify({ num: config.whatsapp, saludo: config.saludo, prod: carrito }).replace(/</g, '\\u003c') };
+const marcas = [...new Set([...stock, ...agotados].map(marcaDe))].sort((a, b) => a.localeCompare(b, 'es')).map(m => `<option>${esc(m)}</option>`).join('');
+const notas = Object.fromEntries(portada.map(x => [x.id, [x.salida, x.corazon, x.fondo]]));
+const datos = { MARCAS: marcas, PORTADA: portada.map(escena).join('\n'), SELECTOR: selector, STOCK: listado(stock, true), AGOTADOS: listado(agotados, false), N_STOCK: stock.length, N_AGOTADOS: agotados.length,
+  CONFIG: JSON.stringify({ num: config.whatsapp, saludo: config.saludo, url: config.url, notas, prod: carrito }).replace(/</g, '\\u003c') };
 const html = readFileSync(join(AQUI, 'plantilla.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
   if (!(k in datos)) throw new Error('Falta el dato ' + k); return datos[k];
 });
@@ -133,4 +137,11 @@ for (const p of [...stock, ...agotados]) {
 }
 cpSync(join(AQUI, 'portada'), join(SALIDA, 'portada'), { recursive: true });
 writeFileSync(join(SALIDA, 'index.html'), html);
+// Link propio de cada producto: WhatsApp e Instagram leen de acá la foto y el nombre, y la persona cae en la ficha.
+for (const [lista, hay] of [[stock, true], [agotados, false]]) for (const p of lista) {
+  const f = ficha(p, hay), t = esc([f.nombre, f.pres].filter(Boolean).join(' ')), d = esc(hay ? `${f.precio || 'Consultá el precio'}. En stock en MSB Fragancias.` : 'Por encargo en MSB Fragancias.');
+  const foto = `img/products/${p.id}.jpg`;
+  mkdirSync(join(SALIDA, 'p', p.id), { recursive: true });
+  writeFileSync(join(SALIDA, 'p', p.id, 'index.html'), `<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t} · MSB Fragancias</title><meta name="description" content="${d}"><meta property="og:type" content="product"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${config.url}/p/${p.id}/">${existsSync(join(RAIZ, foto)) ? `<meta property="og:image" content="${config.url}/${foto}">` : ''}<script>location.replace('/?p=${p.id}')</script></head><body><a href="/?p=${p.id}">Ver ${t}</a></body></html>\n`);
+}
 console.log(`MSB Fragancias: ${stock.length} en stock, ${agotados.length} por encargo, ${portada.length} en portada`);
